@@ -68,6 +68,12 @@ ref = [
   ('CanDisplay sample comment', 0x196, '00 FF E7 7F 70 44 0B 00', 'CON_MotorTemp', 28, 0),
   ('Virtual-BMS setCurrent(+10 A) -> 2040', 0x155, '07 97 F8 54 52 30 00 6F', 'BMS_Current', 10.0, 0.01),
   ('Virtual-BMS setCellVoltage(3.9 V) -> 0x30C', 0x556, '30 C3 0C 30 C3 0C 30 CA', 'BMS_CellV02', 3.9, 0.001),
+  ('Object list 0x081 example (Mom dir)', 0x081, '00 10 01 8E 48 00 00 00', 'SEVCON_EMCY_ErrorCode', 0x1000, 0),
+  ('Object list 0x081 example (Mom dir)', 0x081, '00 10 01 8E 48 00 00 00', 'SEVCON_ErrReg_Generic', 1, 0),
+  ('Object list 0x081 example (Mom dir)', 0x081, '00 10 01 8E 48 00 00 00', 'SEVCON_FaultId', 0x488E, 0),
+  ('Object list 0x081 example (contactor welded)', 0x081, '00 50 40 02 51 03 03 00', 'SEVCON_EMCY_ErrorCode', 0x5000, 0),
+  ('Object list 0x081 example (contactor welded)', 0x081, '00 50 40 02 51 03 03 00', 'SEVCON_ErrReg_Bit6', 1, 0),
+  ('Object list 0x081 example (contactor welded)', 0x081, '00 50 40 02 51 03 03 00', 'SEVCON_FaultId', 0x5102, 0),
 ]
 fails = 0
 for srcname, fid, data, sig, exp, tol in ref:
@@ -80,6 +86,13 @@ v = vin7(hx('F0 82 87 37'))
 p(f'0x69F `F0 82 87 37`: the VIN suffix decodes to `{v}`. OVMS expects `7378280`, so this is '
   f'{"OK" if v == "7378280" else "**MISMATCH**"}. The suffix needs a nibble-reverse step that the DBC cannot express.')
 fails += 0 if v == '7378280' else 1
+p()
+emcy = db.get_message_by_frame_id(0x081).decode(hx('00 50 40 02 51 03 03 00'), decode_choices=True)
+fid_txt, ec_txt = str(emcy['SEVCON_FaultId']), str(emcy['SEVCON_EMCY_ErrorCode'])
+p(f'0x081 `00 50 40 02 51 03 03 00` with value tables: SEVCON_FaultId = "{fid_txt}", '
+  f'SEVCON_EMCY_ErrorCode = "{ec_txt}".')
+nfault = len(db.get_message_by_frame_id(0x081).get_signal_by_name('SEVCON_FaultId').choices or {})
+p(f'The SEVCON_FaultId value table holds {nfault} fault IDs.')
 p()
 p(f'**Reference frames: {len(ref) + 1 - fails} of {len(ref) + 1} passed.**')
 p()

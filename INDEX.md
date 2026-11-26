@@ -12,9 +12,9 @@ Compiled 2026-11-26. This folder collects every public Renault Twizy CAN definit
    - The **OVMS Renault Twizy module** (v2 2012–2019, v3 2017–today).
 
    The independent implementations (Battery-Emulator, hobby displays, the tuner apps) agree with these sources wherever they overlap.
-3. I built **[`derived/Renault_Twizy_consolidated.dbc`](derived/Renault_Twizy_consolidated.dbc)** from the cross-checked sources. It has 29 messages and 105 signals, and every signal is tagged with a confidence level (A/B/C).
+3. I built **[`derived/Renault_Twizy_consolidated.dbc`](derived/Renault_Twizy_consolidated.dbc)** from the cross-checked sources. It has 29 messages and 113 signals, and every signal is tagged with a confidence level (A/B/C). Version 0.2 added SEVCON fault decoding: the CANopen EMCY layout, error-register bits, and value tables for the CiA 301 error codes and the 160 SEVCON fault IDs from OVMS.
    - It loads in cantools with `strict=True`.
-   - It decodes **26 of 26** reference frames to their documented values.
+   - It decodes **32 of 32** reference frames to their documented values.
    - On a 2021 capture it agrees **100 %** with the dataset authors' own decoded SOC, speed, exact speed and odometer. See [`derived/validation_report.md`](derived/validation_report.md).
 4. **The broadcast layout appears unchanged across model years.** The real differences between cars are:
    - Twizy 45 vs Twizy 80: different SEVCON controller and gearbox, which changes the rpm-to-speed ratio.
@@ -184,7 +184,7 @@ The bus runs at 500 kbit/s with 11-bit IDs: OBD pin 6 = CAN-H, pin 14 = CAN-L. I
 | ID | Sender | Period | DLC | Content | Conf. |
 |---|---|---|---|---|---|
 | 0x080 | SEVCON | 20 ms | 0 | CANopen SYNC | A |
-| 0x081 | SEVCON | event | 8 | CANopen EMCY; SEVCON fault ID in bytes 3–4 (little-endian) | B |
+| 0x081 | SEVCON | event | 8 | Standard CANopen EMCY: CiA 301 error code, error register, SEVCON fault ID in bytes 3–4 (little-endian, 160 IDs named in the DBC) | A/B |
 | 0x155 | BMS | 10 ms | 8 | Charge level (×300 W), current, data-valid flag (0x54), SOC (/400) | A |
 | 0x196 | SEVCON | 10 ms | 8 | Motor temperature (byte 5 − 40); power request (unconfirmed) | A/C |
 | 0x19F | SEVCON | 10 ms | 8 | Motor rpm = (12-bit − 2000) × 10 | A |

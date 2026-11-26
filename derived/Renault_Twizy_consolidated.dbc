@@ -1,4 +1,4 @@
-VERSION "Twizy-consolidated 0.1 (2026-11-26)"
+VERSION "Twizy-consolidated 0.2 (2026-11-26)"
 
 
 NS_ :
@@ -40,8 +40,16 @@ BO_ 128 CANopen_SYNC: 0 CON
 
 BO_ 129 SEVCON_EMCY: 8 CON
  SG_ SEVCON_EMCY_ErrorCode : 0|16@1+ (1,0) [0|65535] "" TESTER
- SG_ SEVCON_EMCY_ErrorRegister : 16|8@1+ (1,0) [0|255] "" TESTER
+ SG_ SEVCON_ErrReg_Generic : 16|1@1+ (1,0) [0|1] "" TESTER
+ SG_ SEVCON_ErrReg_Current : 17|1@1+ (1,0) [0|1] "" TESTER
+ SG_ SEVCON_ErrReg_Voltage : 18|1@1+ (1,0) [0|1] "" TESTER
+ SG_ SEVCON_ErrReg_Temperature : 19|1@1+ (1,0) [0|1] "" TESTER
+ SG_ SEVCON_ErrReg_Communication : 20|1@1+ (1,0) [0|1] "" TESTER
+ SG_ SEVCON_ErrReg_DeviceProfile : 21|1@1+ (1,0) [0|1] "" TESTER
+ SG_ SEVCON_ErrReg_Bit6 : 22|1@1+ (1,0) [0|1] "" TESTER
+ SG_ SEVCON_ErrReg_Manufacturer : 23|1@1+ (1,0) [0|1] "" TESTER
  SG_ SEVCON_FaultId : 24|16@1+ (1,0) [0|65535] "" TESTER
+ SG_ SEVCON_EMCY_ExtraData : 40|24@1+ (1,0) [0|16777215] "" TESTER
 
 BO_ 341 BMS_155_Status: 8 BMS
  SG_ BMS_ChargePowerLevel : 7|8@0+ (1,0) [0|7] "" CHG
@@ -204,11 +212,22 @@ BO_ 1792 VBMS_700_ExtInfo: 8 BMS
 CM_ "Renault Twizy (X09) main CAN bus, 500 kbit/s, 11-bit IDs, OBD pins 6 (CAN-H) / 14 (CAN-L). Single bus, no gateway. Consolidated by cross-checking OVMS v3 rt_can.cpp, the Twizy CANBUS Objektverzeichnis (Google Sheet), Twizy-Virtual-BMS, Battery-Emulator and others - see ../INDEX.md. Byte numbers in comments are 0-based. Signal confidence is in each comment: [A] = decoded the same way by 2+ independent implementations and/or confirmed in the object list; [B] = single good source; [C] = unconfirmed / '?' in the object list. Applies to all Twizy 45/80 production (2012-2023) as far as known; see INDEX.md for model-year notes.";
 CM_ BU_ BMS "LG/Renault battery management system (LBC). Diagnostic ISO-TP 0x79B/0x7BB.";
 CM_ BU_ CHG "On-board charger incl. 12V DC/DC converter (BCB). Diagnostic ISO-TP 0x792/0x793.";
-CM_ BU_ CON "SEVCON Gen4 motor controller (G4845 = Twizy 80, G4827 = Twizy 45), CANopen node 1.";
+CM_ BU_ CON "SEVCON Gen4 motor controller (G4845 = Twizy 80, G4827 = Twizy 45), CANopen node 1, vendor ID 0x1E. Runs Renault-specific firmware (0x1008 = 'Gen4 (Renault Twizy)', 0x100A = 0712.000x). Standard CANopen services: SYNC producer 0x080, EMCY 0x081, heartbeat 0x701, SDO 0x601/0x581. In the 0712.0002 DCF all standard TPDOs (0x1800-0x1804, COB-IDs 0x182-0x186) and RPDOs are DISABLED, so 0x196, 0x19F, 0x59B, 0x59E and 0x629 are Twizy application frames from the Renault firmware, not standard CANopen PDOs.";
 CM_ BU_ DSP "Instrument cluster / display (TDB). Diagnostic ISO-TP 0x743/0x763.";
 CM_ BU_ TESTER "External tool (OVMS, Twizy-Cfg, DDT4ALL ...). Not a vehicle ECU.";
-CM_ BO_ 128 "CANopen SYNC from the SEVCON (CANopen master), 20 ms, DLC 0. [A]";
-CM_ BO_ 129 "CANopen EMCY from SEVCON node 1, event-driven. Bytes 3-4 = SEVCON fault ID little-endian (e.g. 0x488E 'Mom dir', 0x5102 line contactor welded) - see OVMS rt_sevcon_faults.cpp. [B]";
+CM_ BO_ 128 "Standard CANopen SYNC. The SEVCON is the SYNC producer (DCF 0x1005 = 0x40000080, period 0x1006 = 20000 us = 20 ms), DLC 0. If it stops, the controller is offline. [A]";
+CM_ BO_ 129 "Standard CANopen EMCY (0x080 + node 1, DCF 0x1014 = 0x81), sent when a SEVCON fault is raised or cleared. Layout is CiA 301: bytes 0-1 emergency error code, byte 2 error register (= object 0x1001), bytes 3-7 manufacturer-specific. The SEVCON puts its own fault ID in bytes 3-4 (little-endian), exactly as OVMS v3 decodes it (fault = byte4 << 8 | byte3). The fault IDs are generic SEVCON Gen4 codes, not Renault-specific. Examples (object list): 00 10 01 8E 48 .. = generic error, fault 0x488E Mom dir; 00 50 40 02 51 03 03 00 = device hardware, fault 0x5102 line contactor welded. Error code 0x0000 = fault cleared (OVMS ignores it). [A for layout, B for fault IDs]";
+CM_ SG_ 129 SEVCON_EMCY_ErrorCode "CiA 301 emergency error code: the generic category of the fault (0x1000 generic, 0x2xxx current, 0x3xxx voltage, 0x4xxx temperature, 0x5000 device hardware, 0x6xxx software, 0x8xxx communication ...). 0x0000 = error reset / no error. [A]";
+CM_ SG_ 129 SEVCON_ErrReg_Generic "Error register bit 0 (CiA 301 object 0x1001): generic error. Set whenever any error is present. [A]";
+CM_ SG_ 129 SEVCON_ErrReg_Current "Error register bit 1: current. [A]";
+CM_ SG_ 129 SEVCON_ErrReg_Voltage "Error register bit 2: voltage. [A]";
+CM_ SG_ 129 SEVCON_ErrReg_Temperature "Error register bit 3: temperature. [A]";
+CM_ SG_ 129 SEVCON_ErrReg_Communication "Error register bit 4: communication error (overrun, error state). [A]";
+CM_ SG_ 129 SEVCON_ErrReg_DeviceProfile "Error register bit 5: device-profile specific. [A]";
+CM_ SG_ 129 SEVCON_ErrReg_Bit6 "Error register bit 6: reserved (always 0) in CiA 301, but set (0x40) in the SEVCON EMCY for fault 0x5102. SEVCON-specific meaning unknown. [C]";
+CM_ SG_ 129 SEVCON_ErrReg_Manufacturer "Error register bit 7: manufacturer-specific. [A]";
+CM_ SG_ 129 SEVCON_FaultId "SEVCON Gen4 fault ID (bytes 3-4, little-endian). The value table lists the 160 IDs known to OVMS v3 with their severity (Warning / Drive inhibit / Severe / Very severe / Return to base). Full descriptions and recommended actions: sources/01_OVMS-v3_vehicle_renaulttwizy/src/rt_sevcon_faults.cpp. Text for unlisted IDs can be read from the controller: write the ID to SDO 0x5610.01, then read the string from 0x5610.02. 0x488E (D/R pressed before GO) is a normal event that OVMS counts as a button press. [B]";
+CM_ SG_ 129 SEVCON_EMCY_ExtraData "Bytes 5-7: SEVCON-specific additional data (e.g. 03 03 00 with fault 0x5102). Meaning and byte order unknown. [C]";
 CM_ BO_ 341 "BMS status, 10 ms. Data valid only when BMS_DataPhase = 0x54. [A]";
 CM_ SG_ 341 BMS_ChargePowerLevel "Charge power request BMS->charger: 0..7, power = level x 300 W (current = level x 5 A at the pack). 0 at 100% SOC, 0xFF during init. OVMS/ChargeThrottle overwrite this byte to throttle charging. [A]";
 CM_ SG_ 341 BMS_ChargerHandshake "Upper nibble of byte 1: charger handshake 9->A->9 in parallel with the 3MW wake line. [B]";
@@ -216,10 +235,10 @@ CM_ SG_ 341 BMS_Current "Pack current, raw 2000 = 0 A, 0.25 A/bit. Sign here: po
 CM_ SG_ 341 BMS_DataPhase "0x54 = online / data valid, 0x94 = init/exit phase (data invalid). [A]";
 CM_ SG_ 341 BMS_SOC "SOC % = raw/400 (only upper 13 bits significant per object list). 0x9C40 = 100% at end of charge. [A]";
 CM_ SG_ 341 BMS_155_Byte7_Unknown "Unknown, range 0x5F..0x73 observed. [C]";
-CM_ BO_ 406 "SEVCON PDO, 10 ms. [A for temp, C for power]";
+CM_ BO_ 406 "SEVCON Twizy application frame (Renault firmware, not a standard CANopen PDO), 10 ms. [A for temp, C for power]";
 CM_ SG_ 406 CON_PowerRequest "9 bits from byte 3 + MSB of byte 4, rest value 254; power request [W] = (raw-254) x 250, negative = braking/reverse. Unconfirmed ('?' in object list). [C]";
 CM_ SG_ 406 CON_MotorTemp "Motor temperature, raw-40 degC. OVMS ignores 0 and >=0xF0. [A]";
-CM_ BO_ 415 "SEVCON PDO, 10 ms. Bytes 0,1,4..7 constant (FF FF .. 38 FF 40 FE). [A]";
+CM_ BO_ 415 "SEVCON Twizy application frame (Renault firmware, not a standard CANopen PDO), 10 ms. Bytes 0,1,4..7 constant (FF FF .. 38 FF 40 FE). [A]";
 CM_ SG_ 415 CON_MotorRPM "Motor rpm = (raw-2000) x 10, signed by offset (negative = reverse). Road speed T80 ~ rpm/7250*80 km/h (object list; ratio depends on gearbox/tyres). [A]";
 CM_ BO_ 1059 "Charger frame, 100 ms. Not decoded by OVMS. [C]";
 CM_ SG_ 1059 CHG_BmsPowerRequest "0x03 = charger switches BMS ON, 0x00 = OFF (Virtual-BMS enters Init/Off on this). [B]";
@@ -267,16 +286,16 @@ CM_ BO_ 1433 "Display trip frame, 100 ms. Byte 4 fixed 0xFF. [A]";
 CM_ SG_ 1433 DSP_Odometer "Odometer, whole km (bytes 0-3). [A]";
 CM_ SG_ 1433 DSP_RangeEstimate "Range estimate km; not updated during charging; 0xFF invalid. [A]";
 CM_ SG_ 1433 DSP_VehicleSpeed "Displayed speed 0.01 km/h; 0xFFFF invalid. Approx. 3% below the needle (8114 = 81.14 at 84 indicated). [A]";
-CM_ BO_ 1435 "SEVCON drive state, 100 ms. Byte 6 = 0, byte 7 = 0x90 fixed. [A]";
+CM_ BO_ 1435 "SEVCON drive state, Twizy application frame (Renault firmware), 100 ms. Byte 6 = 0, byte 7 = 0x90 fixed. [A]";
 CM_ SG_ 1435 CON_Gear "0x80 = D, 0x20 = N, 0x08 = R. [A]";
 CM_ SG_ 1435 CON_Go "Byte 1 bit 3: GO = motor enabled (OVMS CAN_STATUS_GO; object list says bits 2+3 = 0x0C both set when 'ignited'). [A]";
 CM_ SG_ 1435 CON_Footbrake "Brake pedal / brake light. [A]";
 CM_ SG_ 1435 CON_TorqueIndicator "Raw 100 = zero, >100 drive, <100 recuperation; range 88..163 observed. [C]";
 CM_ SG_ 1435 CON_ThrottlePedal "Accelerator pedal 0..253 (0xFD = 100%). [A]";
 CM_ SG_ 1435 CON_BrakeNibble "Upper nibble of byte 4: 4 = brake inactive, 6 = active. [B]";
-CM_ SG_ 1435 CON_ControllerNibble "Lower nibble of byte 4: 0 = controller off, 4 = on, 8 = fault. [B]";
+CM_ SG_ 1435 CON_ControllerNibble "Lower nibble of byte 4: 0 = controller off, 4 = on, 8 = fault. Twizy-specific fault flag with no detail; the fault ID comes in EMCY 0x081. [B]";
 CM_ SG_ 1435 CON_CapacitorVoltage "DC link capacitor voltage, raw/2 V (object list '?'). [C]";
-CM_ BO_ 1438 "SEVCON distance/temperature, 100 ms. [A]";
+CM_ BO_ 1438 "SEVCON distance/temperature, Twizy application frame (Renault firmware), 100 ms. [A]";
 CM_ SG_ 1438 CON_DistanceCounter "Cyclic distance counter 0.1 m, wraps at 65535 (NOT a trip meter). [A]";
 CM_ SG_ 1438 CON_ControllerTemp "SEVCON (PEM) temperature raw-40 degC. [A]";
 CM_ BO_ 1495 "Display speed + precise odometer, 100 ms, DLC 7. [A]";
@@ -287,12 +306,13 @@ CM_ BO_ 1576 "BMS status/error, 100 ms (absent when BMS offline). 00 00 00 = OK;
 CM_ SG_ 1576 BMS_Alert12V "Byte 2 bit 5: 12V battery warning. [A]";
 CM_ SG_ 1576 BMS_AlertBattery "Byte 2 bit 6: traction battery warning. [A]";
 CM_ SG_ 1576 BMS_AlertTemperature "Byte 2 bit 7: temperature warning. [A]";
-CM_ BO_ 1577 "SEVCON status/error, 100 ms, starts with 0x59B/0x59E. OVMS triggers SEVCON fault queries on it. [B]";
+CM_ BO_ 1577 "SEVCON status, Twizy application frame (Renault firmware), 100 ms. Starts with 0x59B/0x59E and is absent while the BMS is offline. Normally 00 00 00. Probably the SEVCON counterpart of BMS 0x628 and charger 0x627, the status codes behind the cluster's SERV/STOP warnings, but nobody has decoded it yet. OVMS stores it as xrt.v.i.status and uses its arrival only to time the SDO monitoring reads. [B for frame, C for content]";
+CM_ SG_ 1577 CON_StatusCode "Raw 3-byte status code. Expected 00 00 00 when healthy; non-zero values undocumented. Log alongside EMCY 0x081 to decode. [C]";
 CM_ BO_ 1625 "BMS frame, 3000 ms, normally FF FF FF FF. Meaning unknown. [C]";
 CM_ BO_ 1695 "VIN fragment, 1000 ms: first nibble F, then the last 7 VIN digits in REVERSE nibble order (assumes no letters). OVMS v3 disabled this decoder and reads the full VIN from the cluster via UDS (0x743/0x763 21 81). [B]";
-CM_ BO_ 1793 "CANopen NMT heartbeat of SEVCON node 1, 500 ms: 0x00 boot, 0x05 operational, 0x7F pre-operational. [A]";
-CM_ BO_ 1537 "CANopen SDO client->server for SEVCON node 1 (tool-initiated). Index/subindex little-endian per CANopen. SEVCON tuning writes are refused on firmware >= 0712.0003 (~07/2016 on). [A]";
-CM_ BO_ 1409 "CANopen SDO server->client reply from SEVCON node 1. Read 0x1018.02 to identify G4845 (0x0712302D, Twizy 80) vs G4827 (0x0712301B, Twizy 45); 0x100A = software version. [A]";
+CM_ BO_ 1793 "Standard CANopen NMT heartbeat of SEVCON node 1 (0x700 + node), 500 ms (DCF 0x1017 = 500): 0x00 boot-up, 0x04 stopped, 0x05 operational, 0x7F pre-operational. Pre-operational is the configuration mode used for tuning; when entered unexpectedly it is reported as fault 0x4681. [A]";
+CM_ BO_ 1537 "Standard CANopen SDO client->server request to SEVCON node 1 (tool-initiated). Index/subindex little-endian per CANopen. SEVCON tuning writes are refused on firmware >= 0712.0003 (~07/2016 on). SEVCON fault objects (OVMS rt_sevcon*.cpp): 0x5300 active faults (.01 count, write index to .02, read fault ID from .03); 0x5320 apparently the current main fault ID (inferred: it equalled the single active fault in the DCF dump); 0x5310 reason the last SDO request failed (SEVCON code, e.g. 8 = access level too low); 0x5610 fault text (write ID to .01, read string from .02); logs 0x4110-0x4112 fault FIFO, 0x4100-0x4102 system FIFO, 0x4201+n event counters, 0x4300+n min/max, 0x5200 key-on hours. The standard error history 0x1003 is not implemented. [A]";
+CM_ BO_ 1409 "Standard CANopen SDO server->client reply from SEVCON node 1. Read 0x1018.02 to identify G4845 (0x0712302D, Twizy 80) vs G4827 (0x0712301B, Twizy 45); 0x100A = software version; 0x1001 = error register (same as EMCY byte 2). [A]";
 CM_ BO_ 1792 "NOT a stock frame: Twizy-Virtual-BMS extension (cells 15/16, BMS type, balancing). BMS type 0 = VirtualBMS, 1 = eDriver, 7 = original. [B]";
 BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
 BA_DEF_ SG_ "Confidence" STRING ;
@@ -333,5 +353,7 @@ VAL_ 1431 CHG_ChargerState 0 "Off" 1 "Standby" 2 "PrepareCharge" 3 "Charging" ;
 VAL_ 1435 CON_Gear 128 "D" 32 "N" 8 "R" ;
 VAL_ 1435 CON_ControllerNibble 0 "Off" 4 "On" 8 "Fault" ;
 VAL_ 1435 CON_BrakeNibble 4 "BrakeInactive" 6 "BrakeActive" ;
-VAL_ 1793 SEVCON_NMT_State 0 "BootUp" 5 "Operational" 127 "PreOperational" ;
+VAL_ 1793 SEVCON_NMT_State 0 "BootUp" 4 "Stopped" 5 "Operational" 127 "PreOperational" ;
+VAL_ 129 SEVCON_EMCY_ErrorCode 0 "Error reset or no error" 4096 "Generic error" 8192 "Current" 8448 "Current, device input side" 8704 "Current inside the device" 8960 "Current, device output side" 12288 "Voltage" 12544 "Mains voltage" 12800 "Voltage inside the device" 13056 "Output voltage" 16384 "Temperature" 16640 "Ambient temperature" 16896 "Device temperature" 20480 "Device hardware" 24576 "Device software" 24832 "Internal software" 25088 "User software" 25344 "Data set" 28672 "Additional modules" 32768 "Monitoring" 33024 "Communication" 33040 "CAN overrun" 33056 "CAN in error passive mode" 33072 "Life guard or heartbeat error" 33088 "Recovered from bus off" 33104 "CAN-ID collision" 33280 "Protocol error" 33296 "PDO not processed due to length error" 33312 "PDO length exceeded" 36864 "External error" 61440 "Additional functions" 65280 "Device specific" ;
+VAL_ 129 SEVCON_FaultId 17537 "0x4481 Handbrake Fault [Warning]" 17729 "0x4541 Fan Fault [Warning]" 17733 "0x4545 Isolation Fault [Warning]" 17734 "0x4546 No Motor Speed Signal [Warning]" 17793 "0x4581 Throttle Fault (Warn) [Warning]" 17794 "0x4582 Safety Case 1 [Warning]" 17795 "0x4583 Safety Case 2 [Warning]" 17796 "0x4584 Analogue Output Over Current (warn) [Warning]" 17797 "0x4585 Analogue Output Off with Failsafe (warn) [Warning]" 17798 "0x4586 Analogue Output Over Temperature (warn) [Warning]" 17799 "0x4587 Analogue Output Under Current (warn) [Warning]" 17800 "0x4588 Analogue Output Short Circuit (warn) [Warning]" 17857 "0x45C1 BDI Warning [Warning]" 17858 "0x45C2 BDI Cutout [Warning]" 17859 "0x45C3 Low Battery Cut [Warning]" 17860 "0x45C4 High Battery Cut [Warning]" 17861 "0x45C5 High Capacitor Cut [Warning]" 17862 "0x45C6 Vbat below rated min [Warning]" 17863 "0x45C7 Vbat above rated max [Warning]" 17864 "0x45C8 Vcap above rated max [Warning]" 17865 "0x45C9 Motor in low voltage cutback [Warning]" 17866 "0x45CA Motor in high voltage cutback [Warning]" 17921 "0x4601 Device too cold [Warning]" 17922 "0x4602 Device too hot [Warning]" 17923 "0x4603 Motor in thermal cutback [Warning]" 17924 "0x4604 Motor too cold [Warning]" 18049 "0x4681 Unit in preoperational [Warning]" 18050 "0x4682 IO can't init [Warning]" 18051 "0x4683 RPDO Timeout (warning) [Warning]" 18113 "0x46C1 Encoder Alignment Warning [Warning]" 18177 "0x4701 CAN warning [Warning]" 18305 "0x4781 CANopen anon EMCY level 1 [Warning]" 18369 "0x47C1 Vehicle Service Required [Warning]" 18561 "0x4881 Seat Fault [Drive inhibit]" 18562 "0x4882 Two Direction Fault [Drive inhibit]" 18563 "0x4883 SRO Fault [Drive inhibit]" 18564 "0x4884 Sequence Fault [Drive inhibit]" 18565 "0x4885 FS1 Recycle Fault [Drive inhibit]" 18566 "0x4886 Inch Fault [Drive inhibit]" 18567 "0x4887 Overload Fault [Drive inhibit]" 18568 "0x4888 Raised and Tilted Fault [Drive inhibit]" 18569 "0x4889 Pothole Fault [Drive inhibit]" 18570 "0x488A Traction Inhibit Fault [Drive inhibit]" 18571 "0x488B Illegal Mode Change Fault [Drive inhibit]" 18572 "0x488C Tilt Sensor Fault [Drive inhibit]" 18573 "0x488D Belly fault [Drive inhibit]" 18574 "0x488E Mom dir fault [Drive inhibit]" 18753 "0x4941 Low Oil [Drive inhibit]" 18754 "0x4942 PST Fault [Drive inhibit]" 18817 "0x4981 Throttle Fault [Drive inhibit]" 18881 "0x49C1 Slope Current Cutback Fault [Drive inhibit]" 18882 "0x49C2 Entering Cutback [Drive inhibit]" 18945 "0x4A01 Cutback [Drive inhibit]" 19073 "0x4A81 RPDO Timeout (drive inhibit) [Drive inhibit]" 19201 "0x4B01 CAN off bus (drive inhibit) [Drive inhibit]" 19202 "0x4B02 Ren Data [Drive inhibit]" 19329 "0x4B81 CANopen anon EMCY level 2 [Drive inhibit]" 19521 "0x4C41 Too many slaves [Severe]" 19777 "0x4D41 Motor Isolation Fault [Severe]" 19778 "0x4D42 Motor Open Circuit Fault [Severe]" 19907 "0x4DC3 Power Supply Critical [Severe]" 20097 "0x4E81 RPDO Timeout (severe) [Severe]" 20225 "0x4F01 Unexpected slave state [Severe]" 20226 "0x4F02 EMCY send failed [Severe]" 20289 "0x4F41 Internal Fault [Severe]" 20290 "0x4F42 Out of memory [Severe]" 20291 "0x4F43 General DSP error [Severe]" 20292 "0x4F44 Timer Failed [Severe]" 20293 "0x4F45 Queue Error [Severe]" 20294 "0x4F46 Scheduler Error [Severe]" 20295 "0x4F47 DSP Heartbeat Error [Severe]" 20296 "0x4F48 I/O SS Error [Severe]" 20297 "0x4F49 GIO SS Error [Severe]" 20298 "0x4F4A LCM SS Error [Severe]" 20299 "0x4F4B LCP SS Error [Severe]" 20300 "0x4F4C OBD SS Error [Severe]" 20301 "0x4F4D VA SS Error [Severe]" 20302 "0x4F4E DMC SS Error [Severe]" 20303 "0x4F4F TracApp SS Error [Severe]" 20304 "0x4F50 New Powerframe Detected [Severe]" 20305 "0x4F51 DSP Not Detected [Severe]" 20306 "0x4F52 DSP Comms Error [Severe]" 20307 "0x4F53 App Manager SS Error [Severe]" 20308 "0x4F54 Autozero range error [Severe]" 20309 "0x4F55 DSP parameter error [Severe]" 20310 "0x4F56 Motor in wrong direction [Severe]" 20311 "0x4F57 Motor stalled [Severe]" 20353 "0x4F81 CANopen anon EMCY level 3 [Severe]" 20545 "0x5041 Bad NVM Data [Very severe]" 20546 "0x5042 VPDO Out of Range [Very severe]" 20547 "0x5043 Static Range Error [Very severe]" 20548 "0x5044 Dynamic Range Error [Very severe]" 20549 "0x5045 Auto-configuration Fault [Very severe]" 20609 "0x5081 Invalid Steer Switches [Very severe]" 20737 "0x5101 Line Contactor o/c [Very severe]" 20738 "0x5102 Line Contactor welded [Very severe]" 20801 "0x5141 Beltloader Fault [Very severe]" 20802 "0x5142 Ren Signal [Very severe]" 20803 "0x5143 VERLOG [Very severe]" 20865 "0x5181 Digital Input Wire Off [Very severe]" 20866 "0x5182 Analogue Input Wire Off [Very severe]" 20867 "0x5183 Analogue Output Over Current [Very severe]" 20868 "0x5184 Analogue Output On with No Failsafe [Very severe]" 20869 "0x5185 Analogue Output Off with Failsafe [Very severe]" 20870 "0x5186 Analogue Output Over Temperature [Very severe]" 20871 "0x5187 Analogue Output Under Current [Very severe]" 20872 "0x5188 Analogue Output Short Circuit [Very severe]" 20929 "0x51C1 Power Supply Interrupt [Very severe]" 20930 "0x51C2 Capacitor Precharge Failure [Very severe]" 20993 "0x5201 Heatsink overtemp [Very severe]" 21185 "0x52C1 DSP Encoder Fault [Very severe]" 21186 "0x52C2 DSP Overcurrent Fault [Very severe]" 21187 "0x52C3 DSP Control Fault [Very severe]" 21188 "0x52C4 Motor Overspeed Fault [Very severe]" 21189 "0x52C5 Encoder Alignment Severe [Very severe]" 21249 "0x5301 CANBUS Fault [Very severe]" 21250 "0x5302 Bootup not received [Very severe]" 21251 "0x5303 LPRX queue overrun [Very severe]" 21252 "0x5304 LPTX queue overrun [Very severe]" 21253 "0x5305 HPRX queue overrun [Very severe]" 21254 "0x5306 HPTX queue overrun [Very severe]" 21255 "0x5307 CAN overrun [Very severe]" 21256 "0x5308 CAN off bus [Very severe]" 21257 "0x5309 Nodeguarding Failed [Very severe]" 21258 "0x530A Short PDO received [Very severe]" 21259 "0x530B CANopen Heartbeat Failed [Very severe]" 21260 "0x530C CANopen slave in wrong state [Very severe]" 21261 "0x530D CAN ESTAT set [Very severe]" 21262 "0x530E SDO HDL Error [Very severe]" 21263 "0x530F SDO Timeout Error [Very severe]" 21264 "0x5310 SDO Abort Error [Very severe]" 21265 "0x5311 SDO State Error [Very severe]" 21266 "0x5312 SDO Toggle Error [Very severe]" 21267 "0x5313 SDO Rec Error [Very severe]" 21268 "0x5314 SDO Len Error [Very severe]" 21269 "0x5315 SDO Send Error [Very severe]" 21270 "0x5316 SDO unknown event [Very severe]" 21271 "0x5317 SDO Bad SRC [Very severe]" 21272 "0x5318 SDO bad error number [Very severe]" 21273 "0x5319 Motor slave in wrong state [Very severe]" 21274 "0x531A Ren Protocol [Very severe]" 21313 "0x5341 Invalid DSP Protocol [Very severe]" 21314 "0x5342 OSC Watchdog Fault [Very severe]" 21315 "0x5343 Fault List Overflow [Very severe]" 21316 "0x5344 DSP SPI Comms Fault [Very severe]" 21377 "0x5381 CANopen anon EMCY level 4 [Very severe]" 21569 "0x5441 Incompatible hardware version [Return to base]" 21570 "0x5442 Calibration Fault [Return to base]" 21697 "0x54C1 DP Overvoltage [Return to base]" 21698 "0x54C2 DSP Powerframe Fault [Return to base]" 21699 "0x54C3 MOSFET s/c M1>B+ [Return to base]" 21700 "0x54C4 MOSFET s/c M1>B- [Return to base]" 21701 "0x54C5 MOSFET s/c M2>B+ [Return to base]" 21702 "0x54C6 MOSFET s/c M2>B- [Return to base]" 21703 "0x54C7 MOSFET s/c M3>B+ [Return to base]" 21704 "0x54C8 MOSFET s/c M3>B- [Return to base]" 21705 "0x54C9 MOSFET s/c checks incomplete [Return to base]" 21706 "0x54CA Pump Mosfet S/C [Return to base]" 22337 "0x5741 Invalid Powerframe Rating [Return to base]" 22401 "0x5781 CANopen anon EMCY level 5 [Return to base]" ;
 VAL_ 1792 VBMS_Type 0 "VirtualBMS" 1 "eDriverBMS" 7 "OriginalBMS" ;

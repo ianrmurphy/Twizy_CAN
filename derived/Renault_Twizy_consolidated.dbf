@@ -10,10 +10,50 @@
 [START_MSG] CANopen_SYNC,128,0,0,1,S,CON
 [END_MSG]
 
-[START_MSG] SEVCON_EMCY,129,8,3,1,S,CON
+[START_MSG] SEVCON_EMCY,129,8,11,1,S,CON
 [START_SIGNALS] SEVCON_EMCY_ErrorCode,16,1,0,U,65535,0,1,0,1,,,TESTER
-[START_SIGNALS] SEVCON_EMCY_ErrorRegister,8,3,0,U,255,0,1,0,1,,,TESTER
+[VALUE_DESCRIPTION] "Error reset or no error",0
+[VALUE_DESCRIPTION] "Generic error",4096
+[VALUE_DESCRIPTION] "Current",8192
+[VALUE_DESCRIPTION] "Current, device input side",8448
+[VALUE_DESCRIPTION] "Current inside the device",8704
+[VALUE_DESCRIPTION] "Current, device output side",8960
+[VALUE_DESCRIPTION] "Voltage",12288
+[VALUE_DESCRIPTION] "Mains voltage",12544
+[VALUE_DESCRIPTION] "Voltage inside the device",12800
+[VALUE_DESCRIPTION] "Output voltage",13056
+[VALUE_DESCRIPTION] "Temperature",16384
+[VALUE_DESCRIPTION] "Ambient temperature",16640
+[VALUE_DESCRIPTION] "Device temperature",16896
+[VALUE_DESCRIPTION] "Device hardware",20480
+[VALUE_DESCRIPTION] "Device software",24576
+[VALUE_DESCRIPTION] "Internal software",24832
+[VALUE_DESCRIPTION] "User software",25088
+[VALUE_DESCRIPTION] "Data set",25344
+[VALUE_DESCRIPTION] "Additional modules",28672
+[VALUE_DESCRIPTION] "Monitoring",32768
+[VALUE_DESCRIPTION] "Communication",33024
+[VALUE_DESCRIPTION] "CAN overrun",33040
+[VALUE_DESCRIPTION] "CAN in error passive mode",33056
+[VALUE_DESCRIPTION] "Life guard or heartbeat error",33072
+[VALUE_DESCRIPTION] "Recovered from bus off",33088
+[VALUE_DESCRIPTION] "CAN-ID collision",33104
+[VALUE_DESCRIPTION] "Protocol error",33280
+[VALUE_DESCRIPTION] "PDO not processed due to length error",33296
+[VALUE_DESCRIPTION] "PDO length exceeded",33312
+[VALUE_DESCRIPTION] "External error",36864
+[VALUE_DESCRIPTION] "Additional functions",61440
+[VALUE_DESCRIPTION] "Device specific",65280
+[START_SIGNALS] SEVCON_ErrReg_Generic,1,3,0,B,1,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_ErrReg_Current,1,3,1,B,1,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_ErrReg_Voltage,1,3,2,B,1,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_ErrReg_Temperature,1,3,3,B,1,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_ErrReg_Communication,1,3,4,B,1,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_ErrReg_DeviceProfile,1,3,5,B,1,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_ErrReg_Bit6,1,3,6,B,1,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_ErrReg_Manufacturer,1,3,7,B,1,0,1,0,1,,,TESTER
 [START_SIGNALS] SEVCON_FaultId,16,4,0,U,65535,0,1,0,1,,,TESTER
+[START_SIGNALS] SEVCON_EMCY_ExtraData,24,6,0,U,16777215,0,1,0,1,,,TESTER
 [END_MSG]
 
 [START_MSG] BMS_155_Status,341,8,6,0,S,BMS
@@ -201,6 +241,7 @@
 [START_MSG] SEVCON_Heartbeat,1793,1,1,0,S,CON
 [START_SIGNALS] SEVCON_NMT_State,8,1,0,U,255,0,0,0,1,,,
 [VALUE_DESCRIPTION] "BootUp",0
+[VALUE_DESCRIPTION] "Stopped",4
 [VALUE_DESCRIPTION] "Operational",5
 [VALUE_DESCRIPTION] "PreOperational",127
 [END_MSG]
@@ -222,9 +263,6 @@
 [START_MSG] VBMS_700_ExtInfo,1792,8,7,0,S,BMS
 [START_SIGNALS] VBMS_State1,8,1,0,U,255,0,0,0,1,,,
 [START_SIGNALS] VBMS_Type,3,2,5,U,7,0,0,0,1,,,
-[VALUE_DESCRIPTION] "VirtualBMS",0
-[VALUE_DESCRIPTION] "eDriverBMS",1
-[VALUE_DESCRIPTION] "OriginalBMS",7
 [START_SIGNALS] VBMS_ErrorCode,5,2,0,U,31,0,0,0,1,,,
 [START_SIGNALS] VBMS_CellV15,12,4,4,U,4095,0,0,0,0.005,V,,
 [START_SIGNALS] VBMS_CellV16,12,5,0,U,4095,0,0,0,0.005,V,,
@@ -245,17 +283,17 @@
 [START_DESC_NODE]
 BMS "LG/Renault battery management system (LBC). Diagnostic ISO-TP 0x79B/0x7BB.";
 CHG "On-board charger incl. 12V DC/DC converter (BCB). Diagnostic ISO-TP 0x792/0x793.";
-CON "SEVCON Gen4 motor controller (G4845 = Twizy 80, G4827 = Twizy 45), CANopen node 1.";
+CON "SEVCON Gen4 motor controller (G4845 = Twizy 80, G4827 = Twizy 45), CANopen node 1, vendor ID 0x1E. Runs Renault-specific firmware (0x1008 = 'Gen4 (Renault Twizy)', 0x100A = 0712.000x). Standard CANopen services: SYNC producer 0x080, EMCY 0x081, heartbeat 0x701, SDO 0x601/0x581. In the 0712.0002 DCF all standard TPDOs (0x1800-0x1804, COB-IDs 0x182-0x186) and RPDOs are DISABLED, so 0x196, 0x19F, 0x59B, 0x59E and 0x629 are Twizy application frames from the Renault firmware, not standard CANopen PDOs.";
 DSP "Instrument cluster / display (TDB). Diagnostic ISO-TP 0x743/0x763.";
 TESTER "External tool (OVMS, Twizy-Cfg, DDT4ALL ...). Not a vehicle ECU.";
 [END_DESC_NODE]
 
 [START_DESC_MSG]
-128 S "CANopen SYNC from the SEVCON (CANopen master), 20 ms, DLC 0. [A]";
-129 S "CANopen EMCY from SEVCON node 1, event-driven. Bytes 3-4 = SEVCON fault ID little-endian (e.g. 0x488E 'Mom dir', 0x5102 line contactor welded) - see OVMS rt_sevcon_faults.cpp. [B]";
+128 S "Standard CANopen SYNC. The SEVCON is the SYNC producer (DCF 0x1005 = 0x40000080, period 0x1006 = 20000 us = 20 ms), DLC 0. If it stops, the controller is offline. [A]";
+129 S "Standard CANopen EMCY (0x080 + node 1, DCF 0x1014 = 0x81), sent when a SEVCON fault is raised or cleared. Layout is CiA 301: bytes 0-1 emergency error code, byte 2 error register (= object 0x1001), bytes 3-7 manufacturer-specific. The SEVCON puts its own fault ID in bytes 3-4 (little-endian), exactly as OVMS v3 decodes it (fault = byte4 << 8 | byte3). The fault IDs are generic SEVCON Gen4 codes, not Renault-specific. Examples (object list): 00 10 01 8E 48 .. = generic error, fault 0x488E Mom dir; 00 50 40 02 51 03 03 00 = device hardware, fault 0x5102 line contactor welded. Error code 0x0000 = fault cleared (OVMS ignores it). [A for layout, B for fault IDs]";
 341 S "BMS status, 10 ms. Data valid only when BMS_DataPhase = 0x54. [A]";
-406 S "SEVCON PDO, 10 ms. [A for temp, C for power]";
-415 S "SEVCON PDO, 10 ms. Bytes 0,1,4..7 constant (FF FF .. 38 FF 40 FE). [A]";
+406 S "SEVCON Twizy application frame (Renault firmware, not a standard CANopen PDO), 10 ms. [A for temp, C for power]";
+415 S "SEVCON Twizy application frame (Renault firmware, not a standard CANopen PDO), 10 ms. Bytes 0,1,4..7 constant (FF FF .. 38 FF 40 FE). [A]";
 1059 S "Charger frame, 100 ms. Not decoded by OVMS. [C]";
 1060 S "BMS limits, 100 ms. [A]";
 1061 S "BMS energy/protocol, 100 ms. [A for energy]";
@@ -268,21 +306,32 @@ TESTER "External tool (OVMS, Twizy-Cfg, DDT4ALL ...). Not a vehicle ECU.";
 1375 S "Pack voltages, 1000 ms. Bytes 0-4 unknown (FF FF 73 00 00 / 00 8E 73 00 00). [A]";
 1431 S "Charger / 12V status, 100 ms. See object list sheet 0597 and Protocol.ods for the state machine. Byte 1 upper nibble is used by OVMS as twizy_status (bit 7 always 1). Byte 3 read as a whole is the charger->BMS protocol code: A1/A2/C1 init, 41 ON (drive), D1 OFF, B1 charging, 91 standby/12V maintenance (= the three bit-fields below). [A]";
 1433 S "Display trip frame, 100 ms. Byte 4 fixed 0xFF. [A]";
-1435 S "SEVCON drive state, 100 ms. Byte 6 = 0, byte 7 = 0x90 fixed. [A]";
-1438 S "SEVCON distance/temperature, 100 ms. [A]";
+1435 S "SEVCON drive state, Twizy application frame (Renault firmware), 100 ms. Byte 6 = 0, byte 7 = 0x90 fixed. [A]";
+1438 S "SEVCON distance/temperature, Twizy application frame (Renault firmware), 100 ms. [A]";
 1495 S "Display speed + precise odometer, 100 ms, DLC 7. [A]";
 1575 S "Charger status/error, 100 ms. 00 00 00 normally; cycles 42 26 40 / 43 22 40 / 44 21 40 / 45 26 40 when BMS offline. [B]";
 1576 S "BMS status/error, 100 ms (absent when BMS offline). 00 00 00 = OK; EE EE 00 = SERV; EE FF 00 = SERV+STOP. [A]";
-1577 S "SEVCON status/error, 100 ms, starts with 0x59B/0x59E. OVMS triggers SEVCON fault queries on it. [B]";
+1577 S "SEVCON status, Twizy application frame (Renault firmware), 100 ms. Starts with 0x59B/0x59E and is absent while the BMS is offline. Normally 00 00 00. Probably the SEVCON counterpart of BMS 0x628 and charger 0x627, the status codes behind the cluster's SERV/STOP warnings, but nobody has decoded it yet. OVMS stores it as xrt.v.i.status and uses its arrival only to time the SDO monitoring reads. [B for frame, C for content]";
 1625 S "BMS frame, 3000 ms, normally FF FF FF FF. Meaning unknown. [C]";
 1695 S "VIN fragment, 1000 ms: first nibble F, then the last 7 VIN digits in REVERSE nibble order (assumes no letters). OVMS v3 disabled this decoder and reads the full VIN from the cluster via UDS (0x743/0x763 21 81). [B]";
-1793 S "CANopen NMT heartbeat of SEVCON node 1, 500 ms: 0x00 boot, 0x05 operational, 0x7F pre-operational. [A]";
-1537 S "CANopen SDO client->server for SEVCON node 1 (tool-initiated). Index/subindex little-endian per CANopen. SEVCON tuning writes are refused on firmware >= 0712.0003 (~07/2016 on). [A]";
-1409 S "CANopen SDO server->client reply from SEVCON node 1. Read 0x1018.02 to identify G4845 (0x0712302D, Twizy 80) vs G4827 (0x0712301B, Twizy 45); 0x100A = software version. [A]";
+1793 S "Standard CANopen NMT heartbeat of SEVCON node 1 (0x700 + node), 500 ms (DCF 0x1017 = 500): 0x00 boot-up, 0x04 stopped, 0x05 operational, 0x7F pre-operational. Pre-operational is the configuration mode used for tuning; when entered unexpectedly it is reported as fault 0x4681. [A]";
+1537 S "Standard CANopen SDO client->server request to SEVCON node 1 (tool-initiated). Index/subindex little-endian per CANopen. SEVCON tuning writes are refused on firmware >= 0712.0003 (~07/2016 on). SEVCON fault objects (OVMS rt_sevcon*.cpp): 0x5300 active faults (.01 count, write index to .02, read fault ID from .03); 0x5320 apparently the current main fault ID (inferred: it equalled the single active fault in the DCF dump); 0x5310 reason the last SDO request failed (SEVCON code, e.g. 8 = access level too low); 0x5610 fault text (write ID to .01, read string from .02); logs 0x4110-0x4112 fault FIFO, 0x4100-0x4102 system FIFO, 0x4201+n event counters, 0x4300+n min/max, 0x5200 key-on hours. The standard error history 0x1003 is not implemented. [A]";
+1409 S "Standard CANopen SDO server->client reply from SEVCON node 1. Read 0x1018.02 to identify G4845 (0x0712302D, Twizy 80) vs G4827 (0x0712301B, Twizy 45); 0x100A = software version; 0x1001 = error register (same as EMCY byte 2). [A]";
 1792 S "NOT a stock frame: Twizy-Virtual-BMS extension (cells 15/16, BMS type, balancing). BMS type 0 = VirtualBMS, 1 = eDriver, 7 = original. [B]";
 [END_DESC_MSG]
 
 [START_DESC_SIG]
+129 S SEVCON_EMCY_ErrorCode "CiA 301 emergency error code: the generic category of the fault (0x1000 generic, 0x2xxx current, 0x3xxx voltage, 0x4xxx temperature, 0x5000 device hardware, 0x6xxx software, 0x8xxx communication ...). 0x0000 = error reset / no error. [A]";
+129 S SEVCON_ErrReg_Generic "Error register bit 0 (CiA 301 object 0x1001): generic error. Set whenever any error is present. [A]";
+129 S SEVCON_ErrReg_Current "Error register bit 1: current. [A]";
+129 S SEVCON_ErrReg_Voltage "Error register bit 2: voltage. [A]";
+129 S SEVCON_ErrReg_Temperature "Error register bit 3: temperature. [A]";
+129 S SEVCON_ErrReg_Communication "Error register bit 4: communication error (overrun, error state). [A]";
+129 S SEVCON_ErrReg_DeviceProfile "Error register bit 5: device-profile specific. [A]";
+129 S SEVCON_ErrReg_Bit6 "Error register bit 6: reserved (always 0) in CiA 301, but set (0x40) in the SEVCON EMCY for fault 0x5102. SEVCON-specific meaning unknown. [C]";
+129 S SEVCON_ErrReg_Manufacturer "Error register bit 7: manufacturer-specific. [A]";
+129 S SEVCON_FaultId "SEVCON Gen4 fault ID (bytes 3-4, little-endian). The value table lists the 160 IDs known to OVMS v3 with their severity (Warning / Drive inhibit / Severe / Very severe / Return to base). Full descriptions and recommended actions: sources/01_OVMS-v3_vehicle_renaulttwizy/src/rt_sevcon_faults.cpp. Text for unlisted IDs can be read from the controller: write the ID to SDO 0x5610.01, then read the string from 0x5610.02. 0x488E (D/R pressed before GO) is a normal event that OVMS counts as a button press. [B]";
+129 S SEVCON_EMCY_ExtraData "Bytes 5-7: SEVCON-specific additional data (e.g. 03 03 00 with fault 0x5102). Meaning and byte order unknown. [C]";
 341 S BMS_ChargePowerLevel "Charge power request BMS->charger: 0..7, power = level x 300 W (current = level x 5 A at the pack). 0 at 100% SOC, 0xFF during init. OVMS/ChargeThrottle overwrite this byte to throttle charging. [A]";
 341 S BMS_ChargerHandshake "Upper nibble of byte 1: charger handshake 9->A->9 in parallel with the 3MW wake line. [B]";
 341 S BMS_Current "Pack current, raw 2000 = 0 A, 0.25 A/bit. Sign here: positive = charging INTO the pack (Virtual-BMS, Battery-Emulator convention). OVMS reports the inverse (positive = discharge). 0x000 and >=0xF00 treated as invalid by OVMS. [A]";
@@ -332,7 +381,7 @@ TESTER "External tool (OVMS, Twizy-Cfg, DDT4ALL ...). Not a vehicle ECU.";
 1435 S CON_TorqueIndicator "Raw 100 = zero, >100 drive, <100 recuperation; range 88..163 observed. [C]";
 1435 S CON_ThrottlePedal "Accelerator pedal 0..253 (0xFD = 100%). [A]";
 1435 S CON_BrakeNibble "Upper nibble of byte 4: 4 = brake inactive, 6 = active. [B]";
-1435 S CON_ControllerNibble "Lower nibble of byte 4: 0 = controller off, 4 = on, 8 = fault. [B]";
+1435 S CON_ControllerNibble "Lower nibble of byte 4: 0 = controller off, 4 = on, 8 = fault. Twizy-specific fault flag with no detail; the fault ID comes in EMCY 0x081. [B]";
 1435 S CON_CapacitorVoltage "DC link capacitor voltage, raw/2 V (object list '?'). [C]";
 1438 S CON_DistanceCounter "Cyclic distance counter 0.1 m, wraps at 65535 (NOT a trip meter). [A]";
 1438 S CON_ControllerTemp "SEVCON (PEM) temperature raw-40 degC. [A]";
@@ -341,6 +390,7 @@ TESTER "External tool (OVMS, Twizy-Cfg, DDT4ALL ...). Not a vehicle ECU.";
 1576 S BMS_Alert12V "Byte 2 bit 5: 12V battery warning. [A]";
 1576 S BMS_AlertBattery "Byte 2 bit 6: traction battery warning. [A]";
 1576 S BMS_AlertTemperature "Byte 2 bit 7: temperature warning. [A]";
+1577 S CON_StatusCode "Raw 3-byte status code. Expected 00 00 00 when healthy; non-zero values undocumented. Log alongside EMCY 0x081 to decode. [C]";
 [END_DESC_SIG]
 [END_DESC]
 

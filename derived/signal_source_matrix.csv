@@ -1,6 +1,6 @@
 ID,Signal,Bytes (0-based),Encoding (consolidated),OVMS v3/v2,Object list (live sheet),Virtual-BMS,Battery-Emulator,drdeoc Frames.kt,normen TwizyDisplay,bishibashiB CanDisplay,rakkipe pb-bt ORIGINAL,Agreement,Confidence,Notes
 0x080,CANopen SYNC,-,DLC 0,filter only,x,-,-,-,-,-,-,n/a,A,SEVCON is CANopen master
-0x081,SEVCON EMCY fault,3-4 LE,fault id,yes (v2: counts 0x10 0x01 for CFG reset),x,-,-,-,-,-,-,agree,B,codes in OVMS rt_sevcon_faults.cpp
+0x081,SEVCON EMCY fault,0-1 CiA code; 2 error register; 3-4 LE fault id; 5-7 extra,CiA 301 EMCY + SEVCON fault id,yes (v3 EmcyListener: byte4<<8|byte3; v2 counts Mom dir),x,-,-,-,-,-,-,agree,A layout / B ids,160 fault IDs from OVMS rt_sevcon_faults.cpp as DBC value table; extra bytes 5-7 unknown
 0x155,Charge power level,0,0..7 x300 W / x5 A,yes,x,yes (amps/5),yes (x300 W),-,-,yes,-,agree,A,OVMS overwrites to throttle charging
 0x155,Charger handshake nibble,1 hi,9/A,-,x (live sheet only),yes (0x90/0xA0),-,-,-,-,-,agree,B,
 0x155,Pack current,1 lo + 2,12 bit; (raw-2000)*0.25 A,yes (2000-raw = discharge +),x (sign wording ambiguous),yes (charge +),yes (charge +),yes (discharge +),yes (discharge +),raw only,"WRONG (used as speed)",agree on magnitude; SIGN CONVENTION DIFFERS,A,DBC uses charge-positive

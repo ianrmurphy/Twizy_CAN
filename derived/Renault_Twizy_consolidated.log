@@ -1,0 +1,7 @@
+Conversion Warnings Log
+
+
+MSG_ID: 1495 	MSG_TYPE: S 	MSG_NAME: DSP_5D7_SpeedOdo
+	SIG_NAME: DSP_OdometerExact, STATUS: Invalid Max or Min value., ACTION: Value Set to default
+BA_DEF_DEF_ " 0;"  : Match not Found in Param List
+BA_DEF_DEF_ " "  : Match not Found in Param List
