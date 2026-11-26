@@ -1,0 +1,21 @@
+ID 628 Error Codes
+
+
+,628_1,628_2,628_3,Indicators
+,00,00,00,-none-
+
+,EE,EE,00,SERV
+,EE,FF,00,… + STOP
+
+,…,…,20,… + 12V Battery
+,…,…,40,… + Traction battery
+,…,…,80,… + Temperature
+
+
+Unknown / undecoded error codes
+
+,628_1,628_2,628_3,Reason
+,59,2D,00,error in cell voltage / temperature measurement
+,2A,2D,60,error in cell voltage / temperature measurement
+,39,2E,00,error in cell voltage / temperature measurement
+,3D,2C,00,error in cell voltage / temperature measurement

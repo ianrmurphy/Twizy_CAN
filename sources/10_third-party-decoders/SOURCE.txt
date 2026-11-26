@@ -1,0 +1,10 @@
+Retrieved  : 2026-11-26
+bishibashiB_Twizy_CanDisplay  https://github.com/bishibashiB/Twizy_CanDisplay        70087d0 (2018-12-14)  - struct layouts with real sample frames in comments
+normen_TwizyDisplay           https://github.com/normen/TwizyDisplay                 e6afe2b (2023-10-18)  - ESP32 power display decoder
+drdeoc_twizy-tuner            https://github.com/drdeoc/twizy-tuner                  9505376 (2026-10-11)  - Kotlin port of OVMS decoders (Frames.kt)
+rakkipe_Twizy-pb-bt_ORIGINAL  https://github.com/rakkipe/Twizy-pb-bt                 005ab6f (2026-06-10)  - WRONG layouts (kept as a negative example)
+rakkipe_Twizy-pb-bt-fixed     https://github.com/rakkipe/Twizy-pb-bt-fixed           eab39ab (2026-10-11)  - corrected version + curated reference
+Bytewerk_twizy-batteryWatch   https://github.com/Bytewerk/twizy-batteryWatch         5e12e7b (2020-02-15)  - uses 0x423 as a wake/charger indicator
+Licences: see each upstream repository.
+
+Public repo: only Bytewerk_twizy-batteryWatch (GPL-3.0, LICENSE included) is published. The other five folders have no upstream licence; they are kept locally and git-ignored - fetch them from the URLs above.

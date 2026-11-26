@@ -1,0 +1,53 @@
+ID,Signal,Bytes (0-based),Encoding (consolidated),OVMS v3/v2,Object list (live sheet),Virtual-BMS,Battery-Emulator,drdeoc Frames.kt,normen TwizyDisplay,bishibashiB CanDisplay,rakkipe pb-bt ORIGINAL,Agreement,Confidence,Notes
+0x080,CANopen SYNC,-,DLC 0,filter only,x,-,-,-,-,-,-,n/a,A,SEVCON is CANopen master
+0x081,SEVCON EMCY fault,3-4 LE,fault id,yes (v2: counts 0x10 0x01 for CFG reset),x,-,-,-,-,-,-,agree,B,codes in OVMS rt_sevcon_faults.cpp
+0x155,Charge power level,0,0..7 x300 W / x5 A,yes,x,yes (amps/5),yes (x300 W),-,-,yes,-,agree,A,OVMS overwrites to throttle charging
+0x155,Charger handshake nibble,1 hi,9/A,-,x (live sheet only),yes (0x90/0xA0),-,-,-,-,-,agree,B,
+0x155,Pack current,1 lo + 2,12 bit; (raw-2000)*0.25 A,yes (2000-raw = discharge +),x (sign wording ambiguous),yes (charge +),yes (charge +),yes (discharge +),yes (discharge +),raw only,"WRONG (used as speed)",agree on magnitude; SIGN CONVENTION DIFFERS,A,DBC uses charge-positive
+0x155,Data phase,3,0x54 valid / 0x94 init,yes,x,yes,-,yes,-,yes,-,agree,A,
+0x155,SOC,4-5,raw/400 %,yes (raw>>2 = 1/100 %),x,yes,yes,yes,yes,yes,-,agree,A,forum post says '100 ms' period - wrong (10 ms)
+0x196,Power request,3 + 4.7,9 bit; (raw-254)*250 W,-,? (unconfirmed),-,-,-,-,"yes (engTorque :9)",-,single source,C,
+0x196,Motor temp,5,raw-40 degC,yes,x,-,-,yes,yes,yes,-,agree,A,
+0x19F,Motor rpm,2 + 3 hi,12 bit; (raw-2000)*10 rpm,yes,x,-,-,-,yes,-,-,agree,A,T80 90.6 rpm/kph; T45 129.2 rpm/kph (OVMS defaults)
+0x423,Charger->BMS on/off,0,03 on / 00 off,-,? (ON/OFF in live sheet),yes (Init/Off trigger),-,-,-,-,-,agree,B,Bytewerk batteryWatch also uses 0x423
+0x424,BMS charge protocol,0,00/11/12/9x,yes (writes 0x12 = stop),x,yes,-,-,-,-,"WRONG (SOC in bits 5..0)",agree,A,
+0x424,Max recup power,2,x500 W,yes,x,yes,yes,yes,yes (kW/2),yes,-,agree,A,>10 kW suggests 'V2' battery (forum)
+0x424,Max drive power,3,x500 W,yes,x,yes,yes,yes,yes,yes,-,agree,A,
+0x424,Cell temp min,4,raw-40,-,? ,yes,-,-,yes (avg of 4 and 7),yes (name),-,agree,B,
+0x424,SOH,5,%,yes,x,yes,yes,yes,yes,yes,-,agree,A,diag 21 61 gives SOH at 0.5 % resolution
+0x424,Cell temp max,7,raw-40,-,?,yes,-,-,yes,yes,-,agree,B,
+0x425,BMS protocol state,0,1D/24/2A/0A/2C,-,? ,yes,-,-,-,-,-,single source,B,
+0x425,Available energy,1,0.1 kWh,yes,? (live); 'Temperatur?' in old ODS,-,yes (x100 Wh),-,-,"named temp_0x425 (old meaning)",-,agree (newer sources),A,old ODS / CanDisplay outdated
+0x425,Voltage-like A/B,4-5 / 6-7,9 bit; approx raw/6.981+13.051 V,-,? (no scaling),yes (approximation),-,-,-,-,-,unresolved,C,
+0x426,Odometer copy,3-5,km,-,x,-,-,-,-,-,-,single source,B,confirmed against 0x599 in RSK capture
+0x436,Clock minutes,0-3,min,-,x,-,-,-,-,-,-,single source,B,
+0x554,Module temps 1-7(8),0-7,raw-40,yes,x,yes (8th = byte 7),yes,yes,-,-,-,agree,A,
+0x556/557/55E,Cell voltages 1-14,packed 12 bit,raw*0.005 V,yes,x,yes,yes,yes,-,-,-,agree,A,0x556 10 Hz; others 1 Hz
+0x55E,Odometer /10 km,6-7,x10 km,-,x ('battery km'),yes (copies 0x599/10),comment only,-,-,-,-,DISPUTED meaning,B,forum + RSK capture: mirrors VEHICLE odometer
+0x55F,Pack voltage 1/2,5-7,2x12 bit x0.1 V,yes (average),x,yes,yes (uses first),yes (average),yes (uses second),-,-,agree,A,
+0x597,Plugged in,0.5,bit,yes,x,-,-,yes,-,-,-,agree,A,
+0x597,Status flags (offline/charging/key on),1,bits 6/5/4,yes,x,yes (address 0xE4 mask),-,yes,-,-,-,agree,A,
+0x597,DC/DC current,2,0.2 A,yes,? ,-,-,-,yes (x12 W),-,-,agree,B,
+0x597,Charge protocol (DC/DC / charger / slave state),3,bit-fields,yes (bits 7-6),x,yes,-,-,-,-,-,agree,B,
+0x597,Version flags,4,raw,-,? (29h / 2Fh new charger),-,-,-,-,-,-,n/a,C,0x2D seen on 2021-2025 Moroccan car
+0x597,Charger temp,7,raw-40,yes,x,-,-,yes,yes,yes,-,agree,A,
+0x599,Odometer,0-3,km,-,x,yes (copied to 0x55E),-,yes,-,-,-,agree,A,
+0x599,Range,5,km,yes,x,-,-,yes,-,-,-,agree,A,not updated while charging
+0x599,Speed,6-7,0.01 km/h (FFFF invalid),yes,x,-,-,yes,-,-,-,agree,A,
+0x59B,Gear,0,80 D / 20 N / 08 R,yes,x,-,-,yes,-,-,-,agree,A,
+0x59B,Footbrake / GO,1 bit0 / bit3,bits,yes,x (bits 2+3 = 0x0C),-,-,yes,-,-,-,agree,A,
+0x59B,Throttle pedal,3,0..253,yes,x,-,-,yes,-,-,-,agree,A,
+0x59B,Torque indicator / capacitor V,2 / 5,raw-100 / raw/2 V,-,?,-,-,-,-,-,-,single source,C,
+0x59E,Distance counter,0-1,0.1 m cyclic,yes,x,-,-,-,-,-,"WRONG (bytes 0-3 read as current + voltage)",agree,A,
+0x59E,Controller temp,5,raw-40,yes,x,-,-,yes,yes,yes,-,agree,A,
+0x5D7,Speed exact,0-1,0.01 km/h (FFFF invalid),-,x,-,-,-,-,-,-,single source + capture,A,validated vs RSK ExactSpeed column
+0x5D7,Odometer exact,2-5,28 bit x0.01 km (= 32 bit /1600),yes,x,-,-,yes,-,-,-,agree,A,validated vs RSK Odometer column
+0x627,Charger status,0-2,code,yes (metric),x,-,-,-,-,-,-,agree,B,
+0x628,BMS status/alerts,0-2,codes + bits 5/6/7 of byte 2,yes,x,yes (error codes),-,-,-,-,-,agree,A,
+0x629,SEVCON status,0-2,code,yes,x,-,-,-,-,-,-,agree,B,
+0x659,BMS unknown,0-3,FF FF FF FF,-,? ,yes (sends FF),-,-,-,-,-,n/a,C,
+0x69F,VIN last 7 digits,0-3,reversed nibbles,v2 yes / v3 disabled,x,-,-,yes,-,-,-,agree,B,OVMS v3 reads VIN via UDS 0x743/0x763 instead
+0x701,SEVCON NMT heartbeat,0,00/05/7F,-,x,-,-,-,-,-,-,agree,A,standard CANopen 0x700+node
+0x601/0x581,SEVCON SDO,0-7,CANopen,yes,-,-,-,yes,-,-,-,agree,A,writes refused on SC firmware >= 0712.0003
+0x700,VirtualBMS extension,0-7,see API.md,yes,-,yes,-,-,-,-,-,agree,B,NOT on stock cars
+0x3F2,'Battery temperature',0,raw-40,-,-,-,-,-,-,-,yes,UNSUPPORTED,X,appears only in rakkipe original; not seen in any capture

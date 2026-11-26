@@ -1,0 +1,6 @@
+* text=auto
+*.ods binary
+*.odt binary
+*.xlsx binary
+*.pdf binary
+*.zip binary

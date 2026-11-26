@@ -1,0 +1,6 @@
+Source URL : https://github.com/dexterbg/Twizy-ChargeThrottle
+Revision   : 528058a
+Rev. date  : 2019-05-17
+Retrieved  : 2026-11-26
+Licence    : LGPL-3.0
+Notes      : Shows the 0x155 byte0 charge-level override used to throttle charge current.

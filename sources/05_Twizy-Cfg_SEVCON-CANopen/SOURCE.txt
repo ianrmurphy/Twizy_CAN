@@ -1,0 +1,6 @@
+Source URL : https://github.com/dexterbg/Twizy-Cfg
+Revision   : 684150a
+Rev. date  : 2023-03-05
+Retrieved  : 2026-11-26
+Licence    : LGPL-3.0
+Notes      : SEVCON Gen4 node 1 SDO access (0x601/0x581). SDO register list + full DCF dump for SEVCON firmware 0712.0002 (pre-lock).

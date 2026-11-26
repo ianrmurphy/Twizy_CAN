@@ -1,0 +1,25 @@
+Twizy CAN protocol: BMS communication
+
+Author: Michael Balzer <dexter@dexters-web.de>
+Version: 1.1 (2018-01-30)
+- Addition of CAN handshake in 155_2
+
+"See ""Twizy-Virtual-BMS"" for Arduino implementation"
+
+Twizy CAN object dictionary:
+https://docs.google.com/spreadsheets/d/1gOrG9rnGR9YuMGakAbl4s97a6irHF6UNFV1TS5Ll7MY/edit#gid=0
+(Maintainer: Michael Balzer <dexter@dexters-web.de>)
+
+Twizy BMS CAN & hardware protocol decoding and reengineering has been done 
+by a joint effort of (in reverse alphabetical order):
+- Lutz Schäfer <aquillo@t-online.de>
+- Pascal Ripp <pascal@ripp.li>
+- Bernd Eickhoff <b.eickhoff@gmx.de>
+- Michael Balzer <dexter@dexters-web.de>
+
+Licenses:
+This is free software and information under the following licenses:
+- Source code: GNU Lesser General Public License (LGPL)
+https://www.gnu.org/licenses/lgpl.html
+- Documentation: GNU Free Documentation License (FDL)
+https://www.gnu.org/licenses/fdl.html

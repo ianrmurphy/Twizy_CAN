@@ -1,0 +1,6 @@
+Source URL : https://github.com/fesch/CanZE/tree/master/app/src/main/assets/Twizy
+Revision   : master (assets last changed 2021-01-04)
+Rev. date  : 2021-01-04
+Retrieved  : 2026-11-26
+Licence    : GPL-3.0 (LICENSE.md included)
+Notes      : Diagnostic (ISO-TP/UDS) addresses only: cluster 743/763, LBC 79B/7BB, charger BCB 792/793. No broadcast signals.

@@ -1,0 +1,6 @@
+Source URL : https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3/tree/master/vehicle/OVMS.V3/components/vehicle_renaulttwizy
+Revision   : 2f6a24a
+Rev. date  : 2026-11-24
+Retrieved  : 2026-11-26
+Licence    : MIT (module header) / repo LICENSE
+Notes      : Michael Balzer (dexter). Actively maintained decoder; rt_can.cpp = CAN frame decoding, rt_obd2.cpp = OBD2/UDS polling, rt_sevcon*.cpp = SEVCON CANopen SDO access.

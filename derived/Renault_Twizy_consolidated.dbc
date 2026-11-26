@@ -1,0 +1,337 @@
+VERSION "Twizy-consolidated 0.1 (2026-11-26)"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: BMS CHG CON DSP TESTER
+
+
+BO_ 128 CANopen_SYNC: 0 CON
+
+BO_ 129 SEVCON_EMCY: 8 CON
+ SG_ SEVCON_EMCY_ErrorCode : 0|16@1+ (1,0) [0|65535] "" TESTER
+ SG_ SEVCON_EMCY_ErrorRegister : 16|8@1+ (1,0) [0|255] "" TESTER
+ SG_ SEVCON_FaultId : 24|16@1+ (1,0) [0|65535] "" TESTER
+
+BO_ 341 BMS_155_Status: 8 BMS
+ SG_ BMS_ChargePowerLevel : 7|8@0+ (1,0) [0|7] "" CHG
+ SG_ BMS_ChargerHandshake : 15|4@0+ (1,0) [0|15] "" CHG
+ SG_ BMS_Current : 11|12@0+ (0.25,-500) [-500|500] "A" CHG,CON,DSP
+ SG_ BMS_DataPhase : 31|8@0+ (1,0) [0|255] "" CHG,CON,DSP
+ SG_ BMS_SOC : 39|16@0+ (0.0025,0) [0|100] "%" CHG,CON,DSP
+ SG_ BMS_155_Byte7_Unknown : 63|8@0+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 406 CON_196_Motor: 8 CON
+ SG_ CON_PowerRequest : 31|9@0+ (250,-63500) [-63500|64250] "W" Vector__XXX
+ SG_ CON_MotorTemp : 47|8@0+ (1,-40) [-40|200] "degC" DSP
+
+BO_ 415 CON_19F_Motor: 8 CON
+ SG_ CON_MotorRPM : 23|12@0+ (10,-20000) [-20000|20950] "rpm" DSP
+
+BO_ 1059 CHG_423_Wake: 8 CHG
+ SG_ CHG_BmsPowerRequest : 7|8@0+ (1,0) [0|255] "" BMS
+ SG_ CHG_423_Counter : 55|16@0+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 1060 BMS_424_Limits: 8 BMS
+ SG_ BMS_ChargeProtocol424 : 7|8@0+ (1,0) [0|255] "" CHG
+ SG_ BMS_MaxRecupPower : 23|8@0+ (500,0) [0|127500] "W" CON
+ SG_ BMS_MaxDrivePower : 31|8@0+ (500,0) [0|127500] "W" CON
+ SG_ BMS_CellTempMin : 39|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_SOH : 47|8@0+ (1,0) [0|100] "%" DSP
+ SG_ BMS_CellTempMax : 63|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 1061 BMS_425_Energy: 8 BMS
+ SG_ BMS_ChargeProtocol425 : 7|8@0+ (1,0) [0|255] "" CHG
+ SG_ BMS_AvailableEnergy : 15|8@0+ (0.1,0) [0|25.4] "kWh" DSP
+ SG_ BMS_425_VoltageA : 33|9@0+ (0.14325,13.051) [13.051|86.25] "V" Vector__XXX
+ SG_ BMS_425_VoltageB : 48|9@0+ (0.14325,13.051) [13.051|86.25] "V" Vector__XXX
+
+BO_ 1062 CHG_426_Odo: 7 CHG
+ SG_ CHG_426_Odometer : 31|24@0+ (1,0) [0|16777215] "km" Vector__XXX
+
+BO_ 1078 DSP_436_Clock: 6 DSP
+ SG_ DSP_ClockMinutes : 7|32@0+ (1,0) [0|4294967295] "min" Vector__XXX
+
+BO_ 1364 BMS_554_ModuleTemps: 8 BMS
+ SG_ BMS_ModuleTemp1 : 7|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_ModuleTemp2 : 15|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_ModuleTemp3 : 23|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_ModuleTemp4 : 31|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_ModuleTemp5 : 39|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_ModuleTemp6 : 47|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_ModuleTemp7 : 55|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ BMS_ModuleTemp8 : 63|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 1366 BMS_556_Cells01_05: 8 BMS
+ SG_ BMS_CellV01 : 7|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV02 : 11|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV03 : 31|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV04 : 35|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV05 : 55|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+
+BO_ 1367 BMS_557_Cells06_10: 8 BMS
+ SG_ BMS_CellV06 : 7|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV07 : 11|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV08 : 31|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV09 : 35|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV10 : 55|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+
+BO_ 1374 BMS_55E_Cells11_14: 8 BMS
+ SG_ BMS_CellV11 : 7|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV12 : 11|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV13 : 31|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_CellV14 : 35|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ BMS_Odometer10km : 55|16@0+ (10,0) [0|655350] "km" Vector__XXX
+
+BO_ 1375 BMS_55F_PackVoltage: 8 BMS
+ SG_ BMS_PackVoltage1 : 47|12@0+ (0.1,0) [0|409.5] "V" Vector__XXX
+ SG_ BMS_PackVoltage2 : 51|12@0+ (0.1,0) [0|409.5] "V" Vector__XXX
+
+BO_ 1431 CHG_597_Status: 8 CHG
+ SG_ CHG_MainsUnknownBit6 : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHG_PluggedIn : 5|1@0+ (1,0) [0|1] "" BMS,DSP
+ SG_ CHG_Offline : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHG_Charging : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHG_KeyOn : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHG_BaseSystemOn : 10|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHG_DashboardOnline : 8|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CHG_DCDC_Current : 23|8@0+ (0.2,0) [0|51] "A" Vector__XXX
+ SG_ CHG_DCDC_StatusNeg : 31|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ CHG_ChargerState : 29|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ CHG_SlaveState : 27|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ CHG_VersionFlags : 39|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ CHG_ChargerTemp : 63|8@0+ (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 1433 DSP_599_Trip: 8 DSP
+ SG_ DSP_Odometer : 7|32@0+ (1,0) [0|4294967295] "km" BMS
+ SG_ DSP_RangeEstimate : 47|8@0+ (1,0) [0|254] "km" Vector__XXX
+ SG_ DSP_VehicleSpeed : 55|16@0+ (0.01,0) [0|655.34] "km/h" Vector__XXX
+
+BO_ 1435 CON_59B_Drive: 8 CON
+ SG_ CON_Gear : 7|8@0+ (1,0) [0|255] "" DSP
+ SG_ CON_Go : 11|1@0+ (1,0) [0|1] "" DSP
+ SG_ CON_Footbrake : 8|1@0+ (1,0) [0|1] "" DSP
+ SG_ CON_TorqueIndicator : 23|8@0+ (1,-100) [-100|155] "" Vector__XXX
+ SG_ CON_ThrottlePedal : 31|8@0+ (1,0) [0|253] "" Vector__XXX
+ SG_ CON_BrakeNibble : 39|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ CON_ControllerNibble : 35|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ CON_CapacitorVoltage : 47|8@0+ (0.5,0) [0|127.5] "V" Vector__XXX
+
+BO_ 1438 CON_59E_Distance: 8 CON
+ SG_ CON_DistanceCounter : 7|16@0+ (0.1,0) [0|6553.5] "m" Vector__XXX
+ SG_ CON_ControllerTemp : 47|8@0+ (1,-40) [-40|215] "degC" DSP
+
+BO_ 1495 DSP_5D7_SpeedOdo: 7 DSP
+ SG_ DSP_SpeedExact : 7|16@0+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ DSP_OdometerExact : 23|28@0+ (0.01,0) [0|2684354.55] "km" Vector__XXX
+
+BO_ 1575 CHG_627_Status: 3 CHG
+ SG_ CHG_StatusCode : 7|24@0+ (1,0) [0|16777215] "" Vector__XXX
+
+BO_ 1576 BMS_628_Status: 3 BMS
+ SG_ BMS_628_Code0 : 7|8@0+ (1,0) [0|255] "" DSP
+ SG_ BMS_628_Code1 : 15|8@0+ (1,0) [0|255] "" DSP
+ SG_ BMS_628_Code2Low : 20|5@0+ (1,0) [0|31] "" DSP
+ SG_ BMS_Alert12V : 21|1@0+ (1,0) [0|1] "" DSP
+ SG_ BMS_AlertBattery : 22|1@0+ (1,0) [0|1] "" DSP
+ SG_ BMS_AlertTemperature : 23|1@0+ (1,0) [0|1] "" DSP
+
+BO_ 1577 CON_629_Status: 3 CON
+ SG_ CON_StatusCode : 7|24@0+ (1,0) [0|16777215] "" DSP
+
+BO_ 1625 BMS_659_Status: 4 BMS
+ SG_ BMS_659_Raw : 7|32@0+ (1,0) [0|4294967295] "" Vector__XXX
+
+BO_ 1695 DSP_69F_VIN: 4 DSP
+ SG_ DSP_VIN_RawNibbles : 7|32@0+ (1,0) [0|4294967295] "" Vector__XXX
+
+BO_ 1793 SEVCON_Heartbeat: 1 CON
+ SG_ SEVCON_NMT_State : 7|8@0+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1537 SEVCON_SDO_Request: 8 TESTER
+ SG_ SDO_Rq_Command : 0|8@1+ (1,0) [0|255] "" CON
+ SG_ SDO_Rq_Index : 8|16@1+ (1,0) [0|65535] "" CON
+ SG_ SDO_Rq_SubIndex : 24|8@1+ (1,0) [0|255] "" CON
+ SG_ SDO_Rq_Data : 32|32@1+ (1,0) [0|4294967295] "" CON
+
+BO_ 1409 SEVCON_SDO_Response: 8 CON
+ SG_ SDO_Rs_Command : 0|8@1+ (1,0) [0|255] "" TESTER
+ SG_ SDO_Rs_Index : 8|16@1+ (1,0) [0|65535] "" TESTER
+ SG_ SDO_Rs_SubIndex : 24|8@1+ (1,0) [0|255] "" TESTER
+ SG_ SDO_Rs_Data : 32|32@1+ (1,0) [0|4294967295] "" TESTER
+
+BO_ 1792 VBMS_700_ExtInfo: 8 BMS
+ SG_ VBMS_State1 : 7|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ VBMS_Type : 15|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ VBMS_ErrorCode : 12|5@0+ (1,0) [0|31] "" Vector__XXX
+ SG_ VBMS_CellV15 : 23|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ VBMS_CellV16 : 27|12@0+ (0.005,0) [0|20.475] "V" Vector__XXX
+ SG_ VBMS_BalancingMask : 47|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ VBMS_State2 : 63|8@0+ (1,0) [0|255] "" Vector__XXX
+
+
+
+CM_ "Renault Twizy (X09) main CAN bus, 500 kbit/s, 11-bit IDs, OBD pins 6 (CAN-H) / 14 (CAN-L). Single bus, no gateway. Consolidated by cross-checking OVMS v3 rt_can.cpp, the Twizy CANBUS Objektverzeichnis (Google Sheet), Twizy-Virtual-BMS, Battery-Emulator and others - see ../INDEX.md. Byte numbers in comments are 0-based. Signal confidence is in each comment: [A] = decoded the same way by 2+ independent implementations and/or confirmed in the object list; [B] = single good source; [C] = unconfirmed / '?' in the object list. Applies to all Twizy 45/80 production (2012-2023) as far as known; see INDEX.md for model-year notes.";
+CM_ BU_ BMS "LG/Renault battery management system (LBC). Diagnostic ISO-TP 0x79B/0x7BB.";
+CM_ BU_ CHG "On-board charger incl. 12V DC/DC converter (BCB). Diagnostic ISO-TP 0x792/0x793.";
+CM_ BU_ CON "SEVCON Gen4 motor controller (G4845 = Twizy 80, G4827 = Twizy 45), CANopen node 1.";
+CM_ BU_ DSP "Instrument cluster / display (TDB). Diagnostic ISO-TP 0x743/0x763.";
+CM_ BU_ TESTER "External tool (OVMS, Twizy-Cfg, DDT4ALL ...). Not a vehicle ECU.";
+CM_ BO_ 128 "CANopen SYNC from the SEVCON (CANopen master), 20 ms, DLC 0. [A]";
+CM_ BO_ 129 "CANopen EMCY from SEVCON node 1, event-driven. Bytes 3-4 = SEVCON fault ID little-endian (e.g. 0x488E 'Mom dir', 0x5102 line contactor welded) - see OVMS rt_sevcon_faults.cpp. [B]";
+CM_ BO_ 341 "BMS status, 10 ms. Data valid only when BMS_DataPhase = 0x54. [A]";
+CM_ SG_ 341 BMS_ChargePowerLevel "Charge power request BMS->charger: 0..7, power = level x 300 W (current = level x 5 A at the pack). 0 at 100% SOC, 0xFF during init. OVMS/ChargeThrottle overwrite this byte to throttle charging. [A]";
+CM_ SG_ 341 BMS_ChargerHandshake "Upper nibble of byte 1: charger handshake 9->A->9 in parallel with the 3MW wake line. [B]";
+CM_ SG_ 341 BMS_Current "Pack current, raw 2000 = 0 A, 0.25 A/bit. Sign here: positive = charging INTO the pack (Virtual-BMS, Battery-Emulator convention). OVMS reports the inverse (positive = discharge). 0x000 and >=0xF00 treated as invalid by OVMS. [A]";
+CM_ SG_ 341 BMS_DataPhase "0x54 = online / data valid, 0x94 = init/exit phase (data invalid). [A]";
+CM_ SG_ 341 BMS_SOC "SOC % = raw/400 (only upper 13 bits significant per object list). 0x9C40 = 100% at end of charge. [A]";
+CM_ SG_ 341 BMS_155_Byte7_Unknown "Unknown, range 0x5F..0x73 observed. [C]";
+CM_ BO_ 406 "SEVCON PDO, 10 ms. [A for temp, C for power]";
+CM_ SG_ 406 CON_PowerRequest "9 bits from byte 3 + MSB of byte 4, rest value 254; power request [W] = (raw-254) x 250, negative = braking/reverse. Unconfirmed ('?' in object list). [C]";
+CM_ SG_ 406 CON_MotorTemp "Motor temperature, raw-40 degC. OVMS ignores 0 and >=0xF0. [A]";
+CM_ BO_ 415 "SEVCON PDO, 10 ms. Bytes 0,1,4..7 constant (FF FF .. 38 FF 40 FE). [A]";
+CM_ SG_ 415 CON_MotorRPM "Motor rpm = (raw-2000) x 10, signed by offset (negative = reverse). Road speed T80 ~ rpm/7250*80 km/h (object list; ratio depends on gearbox/tyres). [A]";
+CM_ BO_ 1059 "Charger frame, 100 ms. Not decoded by OVMS. [C]";
+CM_ SG_ 1059 CHG_BmsPowerRequest "0x03 = charger switches BMS ON, 0x00 = OFF (Virtual-BMS enters Init/Off on this). [B]";
+CM_ SG_ 1059 CHG_423_Counter "Bytes 6-7 rise to ~0x00E0 after switch-on then stay roughly constant. Meaning unknown. [C]";
+CM_ BO_ 1060 "BMS limits, 100 ms. [A]";
+CM_ SG_ 1060 BMS_ChargeProtocol424 "BMS->charger protocol: 0x00 init, 0x11 ready/charging, 0x12 stop-charge request, 0x9x battery error (bit 7). OVMS writes 0x12 to stop a charge. [A]";
+CM_ SG_ 1060 BMS_MaxRecupPower "Current max recuperation (charge) power allowed by BMS, x500 W. Forum: values >10 kW suggest the 'V2' battery. [A]";
+CM_ SG_ 1060 BMS_MaxDrivePower "Current max drive (discharge) power allowed by BMS, x500 W. [A]";
+CM_ SG_ 1060 BMS_CellTempMin "Probably min cell temperature, raw-40 (set this way by Virtual-BMS; '?' in object list). [B]";
+CM_ SG_ 1060 BMS_SOH "State of health %. OVMS accepts <0x7F. [A]";
+CM_ SG_ 1060 BMS_CellTempMax "Probably max cell temperature, raw-40 (Virtual-BMS; '?' in object list). [B]";
+CM_ BO_ 1061 "BMS energy/protocol, 100 ms. [A for energy]";
+CM_ SG_ 1061 BMS_ChargeProtocol425 "0x1D init, 0x24 ready, 0x2A drive mode, 0x0A charge mode, 0x2C trickle (12V) mode. [B]";
+CM_ SG_ 1061 BMS_AvailableEnergy "Usable energy currently stored, 0.1 kWh (accounts for ageing). Used by OVMS and Battery-Emulator. [A]";
+CM_ SG_ 1061 BMS_425_VoltageA "Bits 9..1 of bytes 4-5. Voltage-like; scaling NOT known - linear approximation from Virtual-BMS (V = raw/6.981 + 13.051; 310 ~ 57.5 V). [C]";
+CM_ SG_ 1061 BMS_425_VoltageB "Bits 8..0 of bytes 6-7. Same approximate scaling as VoltageA. [C]";
+CM_ BO_ 1062 "Charger frame with odometer copy, 100 ms, DLC 7. [B]";
+CM_ SG_ 1062 CHG_426_Odometer "Odometer in km (bytes 3-5, object list bytes 4-6 1-based). [B]";
+CM_ BO_ 1078 "Display clock, 100 ms, DLC 6. [B]";
+CM_ SG_ 1078 DSP_ClockMinutes "Minutes since the clock got power (forum, confirmed in object list). [B]";
+CM_ BO_ 1364 "Battery module temperatures, 1000 ms. 0xFF in byte 0 = no data. [A]";
+CM_ SG_ 1364 BMS_ModuleTemp8 "Unused (0x00) on the original 7-module pack; used by Virtual-BMS packs. [A]";
+CM_ BO_ 1366 "Cell voltages 1-5 (12-bit packed), 100 ms (the only 0x55x frame at 10 Hz). [A]";
+CM_ BO_ 1367 "Cell voltages 6-10 (12-bit packed), 1000 ms. [A]";
+CM_ BO_ 1374 "Cell voltages 11-14 (12-bit packed) + odometer copy, 1000 ms. [A]";
+CM_ SG_ 1374 BMS_Odometer10km "Bytes 6-7, 10 km units. Labelled 'battery km' in the object list, but forum evidence (and Virtual-BMS, which copies 0x599/10 here) indicates it mirrors the VEHICLE odometer; true battery mileage needs LBC diag 21 61 on 0x79B/0x7BB. [B]";
+CM_ BO_ 1375 "Pack voltages, 1000 ms. Bytes 0-4 unknown (FF FF 73 00 00 / 00 8E 73 00 00). [A]";
+CM_ SG_ 1375 BMS_PackVoltage1 "First of two 12-bit pack voltages, 0.1 V. Meaning of the two values unknown (OVMS averages them). [A]";
+CM_ SG_ 1375 BMS_PackVoltage2 "Second 12-bit pack voltage, 0.1 V. [A]";
+CM_ BO_ 1431 "Charger / 12V status, 100 ms. See object list sheet 0597 and Protocol.ods for the state machine. Byte 1 upper nibble is used by OVMS as twizy_status (bit 7 always 1). Byte 3 read as a whole is the charger->BMS protocol code: A1/A2/C1 init, 41 ON (drive), D1 OFF, B1 charging, 91 standby/12V maintenance (= the three bit-fields below). [A]";
+CM_ SG_ 1431 CHG_MainsUnknownBit6 "Sporadically set while charging (balancing / pause?). [C]";
+CM_ SG_ 1431 CHG_PluggedIn "1 = mains connected ('plugged in', not necessarily charging). [A]";
+CM_ SG_ 1431 CHG_Offline "1 = switch-on/-off phase (other bits not reliable). [A]";
+CM_ SG_ 1431 CHG_Charging "1 = charger active (valid only when online). [A]";
+CM_ SG_ 1431 CHG_KeyOn "1 = key switch on (also readable while charging). [A]";
+CM_ SG_ 1431 CHG_BaseSystemOn "Base system active? 0 right after switch-on and right before switch-off. [C]";
+CM_ SG_ 1431 CHG_DashboardOnline "Dashboard online? Follows BaseSystemOn. [C]";
+CM_ SG_ 1431 CHG_DCDC_Current "12V DC/DC converter current, assumed 0.2 A/bit (OVMS /5; object list '?'). [B]";
+CM_ SG_ 1431 CHG_DCDC_StatusNeg "Negated DC/DC state: 3 = off, 2 = charging 12V battery, 1 = supplying vehicle (OVMS: Charging12V when != 3). [B]";
+CM_ SG_ 1431 CHG_ChargerState "0 off, 1 standby, 2 preparing, 3 charging. [B]";
+CM_ SG_ 1431 CHG_SlaveState "1 = ready, 2 = waiting for master (BMS). [B]";
+CM_ SG_ 1431 CHG_VersionFlags "Byte 4: 0x29 on earlier chargers, 0x2F on a 'new charger' (object list note), 0x2D on the 2021-2025 Moroccan car (capture samples). Probably a charger hardware/software revision marker. [C]";
+CM_ SG_ 1431 CHG_ChargerTemp "Charger temperature raw-40 degC. [A]";
+CM_ BO_ 1433 "Display trip frame, 100 ms. Byte 4 fixed 0xFF. [A]";
+CM_ SG_ 1433 DSP_Odometer "Odometer, whole km (bytes 0-3). [A]";
+CM_ SG_ 1433 DSP_RangeEstimate "Range estimate km; not updated during charging; 0xFF invalid. [A]";
+CM_ SG_ 1433 DSP_VehicleSpeed "Displayed speed 0.01 km/h; 0xFFFF invalid. Approx. 3% below the needle (8114 = 81.14 at 84 indicated). [A]";
+CM_ BO_ 1435 "SEVCON drive state, 100 ms. Byte 6 = 0, byte 7 = 0x90 fixed. [A]";
+CM_ SG_ 1435 CON_Gear "0x80 = D, 0x20 = N, 0x08 = R. [A]";
+CM_ SG_ 1435 CON_Go "Byte 1 bit 3: GO = motor enabled (OVMS CAN_STATUS_GO; object list says bits 2+3 = 0x0C both set when 'ignited'). [A]";
+CM_ SG_ 1435 CON_Footbrake "Brake pedal / brake light. [A]";
+CM_ SG_ 1435 CON_TorqueIndicator "Raw 100 = zero, >100 drive, <100 recuperation; range 88..163 observed. [C]";
+CM_ SG_ 1435 CON_ThrottlePedal "Accelerator pedal 0..253 (0xFD = 100%). [A]";
+CM_ SG_ 1435 CON_BrakeNibble "Upper nibble of byte 4: 4 = brake inactive, 6 = active. [B]";
+CM_ SG_ 1435 CON_ControllerNibble "Lower nibble of byte 4: 0 = controller off, 4 = on, 8 = fault. [B]";
+CM_ SG_ 1435 CON_CapacitorVoltage "DC link capacitor voltage, raw/2 V (object list '?'). [C]";
+CM_ BO_ 1438 "SEVCON distance/temperature, 100 ms. [A]";
+CM_ SG_ 1438 CON_DistanceCounter "Cyclic distance counter 0.1 m, wraps at 65535 (NOT a trip meter). [A]";
+CM_ SG_ 1438 CON_ControllerTemp "SEVCON (PEM) temperature raw-40 degC. [A]";
+CM_ BO_ 1495 "Display speed + precise odometer, 100 ms, DLC 7. [A]";
+CM_ SG_ 1495 DSP_SpeedExact "Speed 0.01 km/h. 0xFFFF = invalid (seen while charging in the 2025 capture). [A]";
+CM_ SG_ 1495 DSP_OdometerExact "Odometer in 0.01 km = bytes 2-5 upper 28 bits (equivalently 32-bit bytes 2-5 / 1600). [A]";
+CM_ BO_ 1575 "Charger status/error, 100 ms. 00 00 00 normally; cycles 42 26 40 / 43 22 40 / 44 21 40 / 45 26 40 when BMS offline. [B]";
+CM_ BO_ 1576 "BMS status/error, 100 ms (absent when BMS offline). 00 00 00 = OK; EE EE 00 = SERV; EE FF 00 = SERV+STOP. [A]";
+CM_ SG_ 1576 BMS_Alert12V "Byte 2 bit 5: 12V battery warning. [A]";
+CM_ SG_ 1576 BMS_AlertBattery "Byte 2 bit 6: traction battery warning. [A]";
+CM_ SG_ 1576 BMS_AlertTemperature "Byte 2 bit 7: temperature warning. [A]";
+CM_ BO_ 1577 "SEVCON status/error, 100 ms, starts with 0x59B/0x59E. OVMS triggers SEVCON fault queries on it. [B]";
+CM_ BO_ 1625 "BMS frame, 3000 ms, normally FF FF FF FF. Meaning unknown. [C]";
+CM_ BO_ 1695 "VIN fragment, 1000 ms: first nibble F, then the last 7 VIN digits in REVERSE nibble order (assumes no letters). OVMS v3 disabled this decoder and reads the full VIN from the cluster via UDS (0x743/0x763 21 81). [B]";
+CM_ BO_ 1793 "CANopen NMT heartbeat of SEVCON node 1, 500 ms: 0x00 boot, 0x05 operational, 0x7F pre-operational. [A]";
+CM_ BO_ 1537 "CANopen SDO client->server for SEVCON node 1 (tool-initiated). Index/subindex little-endian per CANopen. SEVCON tuning writes are refused on firmware >= 0712.0003 (~07/2016 on). [A]";
+CM_ BO_ 1409 "CANopen SDO server->client reply from SEVCON node 1. Read 0x1018.02 to identify G4845 (0x0712302D, Twizy 80) vs G4827 (0x0712301B, Twizy 45); 0x100A = software version. [A]";
+CM_ BO_ 1792 "NOT a stock frame: Twizy-Virtual-BMS extension (cells 15/16, BMS type, balancing). BMS type 0 = VirtualBMS, 1 = eDriver, 7 = original. [B]";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ SG_ "Confidence" STRING ;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "Confidence" "";
+BA_ "GenMsgCycleTime" BO_ 128 20;
+BA_ "GenMsgCycleTime" BO_ 341 10;
+BA_ "GenMsgCycleTime" BO_ 406 10;
+BA_ "GenMsgCycleTime" BO_ 415 10;
+BA_ "GenMsgCycleTime" BO_ 1059 100;
+BA_ "GenMsgCycleTime" BO_ 1060 100;
+BA_ "GenMsgCycleTime" BO_ 1061 100;
+BA_ "GenMsgCycleTime" BO_ 1062 100;
+BA_ "GenMsgCycleTime" BO_ 1078 100;
+BA_ "GenMsgCycleTime" BO_ 1364 1000;
+BA_ "GenMsgCycleTime" BO_ 1366 100;
+BA_ "GenMsgCycleTime" BO_ 1367 1000;
+BA_ "GenMsgCycleTime" BO_ 1374 1000;
+BA_ "GenMsgCycleTime" BO_ 1375 1000;
+BA_ "GenMsgCycleTime" BO_ 1431 100;
+BA_ "GenMsgCycleTime" BO_ 1433 100;
+BA_ "GenMsgCycleTime" BO_ 1435 100;
+BA_ "GenMsgCycleTime" BO_ 1438 100;
+BA_ "GenMsgCycleTime" BO_ 1495 100;
+BA_ "GenMsgCycleTime" BO_ 1575 100;
+BA_ "GenMsgCycleTime" BO_ 1576 100;
+BA_ "GenMsgCycleTime" BO_ 1577 100;
+BA_ "GenMsgCycleTime" BO_ 1625 3000;
+BA_ "GenMsgCycleTime" BO_ 1695 1000;
+BA_ "GenMsgCycleTime" BO_ 1793 500;
+BA_ "GenMsgCycleTime" BO_ 1792 1000;
+VAL_ 341 BMS_DataPhase 84 "Online_DataValid" 148 "InitExit_DataInvalid" ;
+VAL_ 1060 BMS_ChargeProtocol424 0 "Init" 17 "Ready" 18 "StopChargeRequest" ;
+VAL_ 1061 BMS_ChargeProtocol425 29 "Init" 36 "Ready" 42 "DriveMode" 10 "ChargeMode" 44 "TrickleMode" ;
+VAL_ 1059 CHG_BmsPowerRequest 0 "BMS_Off" 3 "BMS_On" ;
+VAL_ 1431 CHG_DCDC_StatusNeg 3 "Off" 2 "Charging12V" 1 "SupplyVehicle" ;
+VAL_ 1431 CHG_ChargerState 0 "Off" 1 "Standby" 2 "PrepareCharge" 3 "Charging" ;
+VAL_ 1435 CON_Gear 128 "D" 32 "N" 8 "R" ;
+VAL_ 1435 CON_ControllerNibble 0 "Off" 4 "On" 8 "Fault" ;
+VAL_ 1435 CON_BrakeNibble 4 "BrakeInactive" 6 "BrakeActive" ;
+VAL_ 1793 SEVCON_NMT_State 0 "BootUp" 5 "Operational" 127 "PreOperational" ;
+VAL_ 1792 VBMS_Type 0 "VirtualBMS" 1 "eDriverBMS" 7 "OriginalBMS" ;

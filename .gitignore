@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+derived/tools/pylib/
+
+# ---------------------------------------------------------------------------
+# Local-only third-party copies: the upstream publishes no licence that allows
+# redistribution, so they are kept on disk but not published. Each folder keeps
+# its SOURCE.txt with the original URL so the files can be fetched again.
+# ---------------------------------------------------------------------------
+sources/03_Twizy-CANBUS-Objektverzeichnis_GoogleSheet/*
+!sources/03_Twizy-CANBUS-Objektverzeichnis_GoogleSheet/SOURCE.txt
+
+sources/08_twizy-dbc-for-torque-pro/*
+!sources/08_twizy-dbc-for-torque-pro/SOURCE.txt
+
+sources/10_third-party-decoders/bishibashiB_Twizy_CanDisplay/
+sources/10_third-party-decoders/normen_TwizyDisplay/
+sources/10_third-party-decoders/drdeoc_twizy-tuner/
+sources/10_third-party-decoders/rakkipe_Twizy-pb-bt_ORIGINAL/
+sources/10_third-party-decoders/rakkipe_Twizy-pb-bt-fixed/
+
+sources/11_forum-and-web-extracts/*
+!sources/11_forum-and-web-extracts/SOURCE.txt
+
+sources/12_capture-samples/V2X_Twizy_project_2025/

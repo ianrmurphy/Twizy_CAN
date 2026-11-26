@@ -1,0 +1,8 @@
+Retrieved 2026-11-26
+RSK_Twizy_EV_Dataset_2021/  https://github.com/NaitMalekYoussef/RSK_Twizy_EV_Dataset (CC BY 4.0, DOI via Zenodo)
+   One raw trip (T3, 2021-04-22, Rabat-Sale-Kenitra, Morocco). Columns include the authors' decoded Soc/Speed/ExactSpeed/Odometer plus raw Id + 8 data bytes.
+   Vehicle odometer ~1958 km in 04/2021, so a recent build (likely 2019-2021, Busan) - build year NOT stated by the authors.
+V2X_Twizy_project_2025/     https://github.com/MOHAMEDELHALOUA/V2X_Twizy_project (7d9e952, no licence stated)
+   Raw frames logged by an ESP32/MCP2515 sniffer, July-Aug 2025. Vehicle year not stated.
+
+Public repo: only the RSK sample (CC BY 4.0 - attribution: RSK_Twizy_EV_Dataset by GitHub user NaitMalekYoussef, https://github.com/NaitMalekYoussef/RSK_Twizy_EV_Dataset (Zenodo DOI in its README); one trip file copied unmodified) is published. V2X_Twizy_project_2025/ has no upstream licence; it is kept locally and git-ignored - fetch it from the URL above.

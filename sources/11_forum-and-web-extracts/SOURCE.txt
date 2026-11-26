@@ -1,0 +1,13 @@
+Retrieved 2026-11-26. Plain-text extracts of public web pages, kept for offline reference only (copyright remains with the authors).
+twizyforum_86005.txt      https://www.twizy-forum.de/bms/86005-can-bus-profis-kilometerstand-soh-geladene-energie-auslesen  (SOH, V1/V2 battery, LBC diag 21 61 example)
+twizyforum_80767.txt      https://www.twizy-forum.de/projekte-twizy/80767-can-bus-und-andere-ideen
+twizyforum_17976_p110.txt https://www.twizy-forum.de/tipps-und-tricks-twizy/17976-odb2-und-can-beim-twizy-es-geht-voran?start=110  (origin thread of the object list, 2012/13)
+twizyforum_89878.txt      https://www.twizy-forum.de/projekte-twizy/89878-akku-ladestand-auslesen
+twizyforum_83222.txt      https://www.twizy-forum.de/tipps-und-tricks-twizy/83222-obd-can-software
+hackaday_7134_22413.txt   https://hackaday.io/project/7134-crunchtrack/log/22413-the-website  (example table; contains a typo "0x55")
+dexters_faq_en.txt        https://dexters-web.de/faq/en  (SEVCON lock since ~07/2016)
+air_hw_docs.txt           https://ruigonc.github.io/air_twizy_hardware_docs/hardware/  (2016 Twizy 80 research vehicle)
+twizyx_post2016.txt       https://en.twizyx.com/post-2016  (commercial; confirms post-06/2016 controller lock)
+ovms_node_3549.txt        https://www.openvehicles.com/node/3549  (Problems delimiting Twizy 45)
+
+Public repo: the files in this folder are NOT published (no upstream licence permitting redistribution). They are kept locally and git-ignored; fetch them from the URL above.

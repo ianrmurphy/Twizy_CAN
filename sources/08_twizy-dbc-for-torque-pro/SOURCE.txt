@@ -1,0 +1,8 @@
+Source URL : https://github.com/yeongrokgim/twizy-dbc-for-torque-pro
+Revision   : ee8f9b9
+Rev. date  : 2024-03-17
+Retrieved  : 2026-11-26
+Licence    : none stated
+Notes      : No .dbc file in the repo or its releases despite the name. The CSV is a copy of sheet "Objekte" of the Google Sheet (03); its content matches the live sheet once number formatting is normalised (checked 2026-11-26).
+
+Public repo: the files in this folder are NOT published (no upstream licence permitting redistribution). They are kept locally and git-ignored; fetch them from the URL above.

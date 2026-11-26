@@ -1,0 +1,91 @@
+,,597_1,597_2,597_4,Plugged in,Key switch,Op mode,Com phase,DC mode,Charge mode,Slave init,423_1,424_1,425_1,155_4,3MW,155_2
+Init-Drv
+,CHG: key on,00,F0,A2,No,On,Offline,Offline,Charge,Prep-Charge,Wait
+,CHG→BMS: ON,,,,,,,,,,,03,,,94
+,BMS: init,,,,,,,,,,,,00,1D,,0
+,BMS: ready,,,,,,,,,,,,11,24,,1-0-1,9-A-9
+,CHG: BMS ready,00,F0,A1,No,On,Offline,Offline,Charge,Prep-Charge,Ready
+,…,,,,,,,,,,,,11,24,54
+,CHG: init drive mode,00,F0,C1,No,On,Offline,Offline,Off,Off,Ready
+,…,,,,,,,,,,,,11,24
+,CHG→BMS: start drive,00,F4,C1,No,On,Offline,BMS,Off,Off,Ready
+,BMS: drive mode,,,,,,,,,,,,11,2A
+,…,00,F5,41,No,On,Offline,CON,Supply,Off,Ready
+,…,,,,,,,,,,,,11,2A
+,CHG: drive mode,00,95,41,No,On,Normal,CON,Supply,Off,Ready
+,(…CON starts…),,,,,,,,,,,,11,2A
+
+
+End-Drv
+,CHG: key off,00,85,41,No,Off,Normal,CON,Supply,Off,Ready
+,…,,,,,,,,,,,,11,2A
+,CHG: stop drive mode,00,E5,D1,No,Off,Offline,CON,Off,Ready,Ready
+,…,,,,,,,,,,,,11,2A
+,CHG→BMS: stop drive,00,E4,D1,No,Off,Offline,BMS,Off,Ready,Ready
+,(…CON stops…)
+,BMS: ready,,,,,,,,,,,,11,24
+,CHG: OFF,00,E0,D1,No,Off,Offline,Offline,Off,Ready,Ready,,,,94
+,CHG→BMS: OFF,,,,,,,,,,,00,,,,0
+
+
+
+
+Init-Chg
+,CHG: plugged in,20,E0,A1,Yes,Off,Offline,Offline,Charge,Prep-Charge,Ready
+,CHG→BMS: ON,,,,,,,,,,,03,,,94
+,BMS: init,,,,,,,,,,,,00,1D,,0
+,CHG: wait,20,E0,A2,Yes,Off,Offline,Offline,Charge,Prep-Charge,Wait
+,BMS: ready,,,,,,,,,,,,11,24,,1-0-1,9-A-9
+,…,20,E0,A1,Yes,Off,Offline,Offline,Charge,Prep-Charge,Ready
+,…,,,,,,,,,,,,11,24,54
+,CHG→BMS: start charge,20,E4,B1,Yes,Off,Offline,BMS,Charge,Charge,Ready
+,BMS: charge mode,,,,,,,,,,,,11,0A
+,CHG: charge mode,20,A4,B1,Yes,Off,Charge,BMS,Charge,Charge,Ready
+
+
+End-Chg
+either,BMS→CHG: stop charge,,,,,,,,,,,,12,0A
+…or,CHG→BMS: stop charge,20,E4,D1,Yes,Off,Offline,BMS,Off,Ready,Ready
+,BMS: ready,,,,,,,,,,,,12,24
+,CHG: OFF,20,E0,D1,Yes,Off,Offline,Offline,Off,Ready,Ready,,,,94
+,CHG→BMS: OFF,,,,,,,,,,,00,,,,0
+,CHG: charge 12V,20,E0,91,Yes,Off,Offline,Offline,Charge,Ready,Ready
+
+
+Unplugged
+…or,CHG: unplugged,00,A4,B1,No,Off,Charge,BMS,Charge,Charge,Ready
+,…,,,,,,,,,,,,11,0A
+,CHG→BMS: stop charge,00,E4,D1,No,Off,Offline,BMS,Off,Ready,Ready
+,BMS: ready,,,,,,,,,,,,11,24
+,CHG: OFF,00,E0,D1,No,Off,Offline,Offline,Off,Ready,Ready,,,,94
+,CHG→BMS: OFF,,,,,,,,,,,00,,,,0
+
+
+
+
+Init-Trc:
+,CHG→BMS: ON,,,,,,,,,,,03,,,94
+,CHG: wait,00,E0,A2,No,Off,Offline,Offline,Charge,Prep-Charge,Wait
+,BMS: init,,,,,,,,,,,,00,1D,,0
+,BMS: ready,,,,,,,,,,,,11,24,,1-0-1,9-A-9
+,…,00,E0,A1,No,Off,Offline,Offline,Charge,Prep-Charge,Ready
+,…,,,,,,,,,,,,,,54
+,CHG: charge 12V,00,E0,91,No,Off,Offline,Offline,Charge,Ready,Ready
+,…
+,CHG→BMS: start trickle charge,00,E4,91,No,Off,Offline,BMS,Charge,Ready,Ready
+,BMS: trickle mode,,,,,,,,,,,,11,2C
+,BMS: drive mode,,,,,,,,,,,,11,2A
+,CHG: trickle charge,00,84,91,No,Off,Normal,BMS,Charge,Ready,Ready
+
+
+End-Trc:
+,BMS: ready,,,,,,,,,,,,11,24,,1
+,CHG→BMS: stop trickle charge,00,E4,D1,No,Off,Offline,BMS,Off,Ready,Ready
+,…,,,,,,,,,,,,11,24,,1
+,CHG: OFF,00,E0,D1,No,Off,Offline,Offline,Off,Ready,Ready,,,,94
+,CHG→BMS: OFF,,,,,,,,,,,00,,,,0
+
+
+
+Error:
+,BMS: internal error,,,,,,,,,,,,91,24,94,0

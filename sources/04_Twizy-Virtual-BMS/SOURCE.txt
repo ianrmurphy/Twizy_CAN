@@ -1,0 +1,6 @@
+Source URL : https://github.com/dexterbg/Twizy-Virtual-BMS
+Revision   : 5f8e9e6
+Rev. date  : 2023-05-19
+Retrieved  : 2026-11-26
+Licence    : LGPL-3.0
+Notes      : Emulates the BMS side of the protocol (frame layouts in src/TwizyVirtualBMS.h). Protocol.ods documents the BMS<->charger<->SEVCON state machine with full init/end traces (Init-Drv, Init-Chg, ...) and 0x628 error codes.

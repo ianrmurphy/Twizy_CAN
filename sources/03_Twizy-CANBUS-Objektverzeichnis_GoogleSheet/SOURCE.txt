@@ -1,0 +1,8 @@
+Source URL : https://docs.google.com/spreadsheets/d/1gOrG9rnGR9YuMGakAbl4s97a6irHF6UNFV1TS5Ll7MY
+Revision   : live sheet (export)
+Rev. date  : 2026-11-26
+Retrieved  : 2026-11-26
+Licence    : not stated (community document, credit Michael Balzer / Twizy-Forum)
+Notes      : German. The newest version of the community CAN object list. Column 'Bestaetigt?' x = confirmed, ? = unconfirmed. Byte numbers in this sheet are 1-based. Sheets: Objekte, BMS-Replay, Ladeprotokoll, 0627, 0155, 0597.
+
+Public repo: the files in this folder are NOT published (no upstream licence permitting redistribution). They are kept locally and git-ignored; fetch them from the URL above.

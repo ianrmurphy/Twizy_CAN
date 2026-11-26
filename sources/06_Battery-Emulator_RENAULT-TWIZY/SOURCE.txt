@@ -1,0 +1,6 @@
+Source URL : https://github.com/dalathegreat/Battery-Emulator/tree/main/Software/src/battery
+Revision   : c3edf90
+Rev. date  : 2026-11-26
+Retrieved  : 2026-11-26
+Licence    : GPL-3.0
+Notes      : Independent decoder of the Twizy pack's broadcast frames (used when re-purposing a Twizy pack).
