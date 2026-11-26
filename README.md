@@ -7,4 +7,10 @@ A collection of Renault Twizy CAN bus definitions (CAN IDs, signal encodings and
 - **[derived/validation_report.md](derived/validation_report.md)**: the DBC checked against reference frames and real captures.
 - **[sources/](sources/)**: third-party material. Each folder has a `SOURCE.txt` with the origin and licence, and the licence files are included. Copies without a redistribution licence are not published; their folders contain only the `SOURCE.txt` with the link.
 
-The third-party files remain under their own licences. Most signal definitions were reverse-engineered by the OVMS / twizy-forum.de community (Michael Balzer et al.). Verify against your own vehicle before relying on any signal, especially those tagged `[C]`.
+## Licence
+
+The original work in this repository is released under the [MIT License](LICENSE). That covers `README.md`, `INDEX.md` and everything under `derived/`.
+
+Files under `sources/` are third-party copies and remain under their own upstream licences (MIT, LGPL-3.0, GPL-3.0 or CC BY 4.0). See the `SOURCE.txt` and licence file in each folder.
+
+Most signal definitions were reverse-engineered by the OVMS / twizy-forum.de community (Michael Balzer et al.). Verify against your own vehicle before relying on any signal, especially those tagged `[C]`.
