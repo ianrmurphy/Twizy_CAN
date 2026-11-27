@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+    <title>Twizy SLCAN Diagnostics</title>
+
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        margin: 2rem;
+        background: #ffffff;
+        color: #111827;
+      }
+      .card {
+        max-width: 1040px;
+        padding: 1rem 1.25rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #ffffff;
+      }
+      h1 { font-size: 1.6rem; margin: .25rem 0 .5rem; }
+      h2 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+      button { padding: .45rem .7rem; border-radius: 10px; border: 1px solid #d1d5db; background: white; cursor: pointer; font: inherit; }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .5; cursor: default; }
+      button.write { border-color: #f59e0b; }
+      body.writes-off button.write { color: #9ca3af; }
+      input, select { padding: .4rem .6rem; border-radius: 10px; border: 1px solid #d1d5db; font: inherit; }
+      input[type="checkbox"] { padding: 0; }
+      input.num { width: 4.8rem; }
+      input.wide { width: 100%; box-sizing: border-box; }
+      .row { display: flex; gap: .5rem; align-items: center; margin: .6rem 0; flex-wrap: wrap; }
+      .compact-row { gap: .35rem; justify-content: flex-start; }
+      .compact-select { width: auto; min-width: 7.5rem; flex: 0 0 auto; }
+      .muted { color: #6b7280; font-size: .9rem; }
+      .hint { color: #6b7280; font-size: .82rem; margin: .25rem 0 .5rem; }
+      code { background: #f3f4f6; padding: .1rem .25rem; border-radius: 6px; }
+      pre { margin: .5rem 0 0; padding: .75rem; border-radius: 10px; background: #f8fafc; border: 1px solid #e5e7eb; overflow-x: auto; font-size: .85rem; line-height: 1.35; }
+      #cliConsole {
+        height: 24rem; overflow-y: auto; background: #020617; color: #e2e8f0; border-color: #1e293b;
+        white-space: pre-wrap; word-break: break-word; margin-top: 0;
+      }
+      #cliConsole .cmd { color: #7dd3fc; }
+      #cliConsole .err { color: #fca5a5; }
+      #cliConsole .evt { color: #fcd34d; }
+      #cliConsole .sys { color: #94a3b8; }
+      #serialConsole { max-height: 16rem; overflow-y: auto; background: #020617; color: #e2e8f0; border-color: #1e293b; }
+      .prompt { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #6b7280; }
+      #cliInput { flex: 1 1 20rem; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      details { border-top: 1px solid #e5e7eb; padding: .35rem 0; }
+      details > summary { cursor: pointer; font-weight: 600; padding: .3rem 0; }
+      details .body { padding: .1rem 0 .4rem; }
+      .tune-row { display: grid; grid-template-columns: 9rem 1fr auto; gap: .35rem .6rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid #f3f4f6; }
+      .tune-label { color: #374151; font-size: .95rem; }
+      .tune-fields { display: flex; flex-wrap: wrap; gap: .3rem .4rem; align-items: flex-end; }
+      .tune-preview { grid-column: 2 / 3; }
+      .cli-preview { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .82rem; }
+      .field { display: inline-flex; flex-direction: column; font-size: .72rem; color: #6b7280; gap: .1rem; }
+      .ok { color: #065f46; }
+      .warn { color: #92400e; }
+      .bad { color: #b91c1c; }
+      label.opt { display: inline-flex; gap: .3rem; align-items: center; font-size: .9rem; }
+      #writesLabel.on { color: #b91c1c; font-weight: 600; }
+      @media (max-width: 640px) {
+        body { margin: .75rem; }
+        .card { padding: .75rem; }
+        .tune-row { grid-template-columns: 1fr auto; }
+        .tune-label { grid-column: 1 / -1; font-weight: 600; }
+        .tune-preview { grid-column: 1 / -1; }
+      }
+    </style>
+  </head>
+  <body class="writes-off">
+    <div class="card">
+      <h1>Twizy SLCAN Diagnostics</h1>
+      <p class="muted">Cluster fault codes, SEVCON diagnostics and tuning for the Renault Twizy over an SLCAN adapter. Commands follow Twizy-Cfg; the panels below build command lines and run them in the console.</p>
+
+      <div class="row compact-row">
+        <label class="muted" for="serialBaudRate">Serial baud:</label>
+        <select id="serialBaudRate" class="compact-select">
+          <option value="115200">115200</option>
+          <option value="250000">250000</option>
+          <option value="500000">500000</option>
+          <option value="1000000">1000000</option>
+          <option value="2000000" selected>2000000</option>
+        </select>
+        <button id="serialConnect">Connect SLCAN</button>
+        <button id="simConnect" title="Simulated SEVCON and cluster, for trying the app without a car">Simulator</button>
+        <button id="serialDisconnect" disabled>Disconnect</button>
+      </div>
+
+      <p class="muted">
+        Serial: <code id="serialState">not connected</code> &bull;
+        Adapter: <code id="adapterVersion">-</code> &bull;
+        RX: <code id="rxRate">-</code>
+      </p>
+      <p class="muted">
+        SEVCON: <code id="sevconState">no heartbeat</code> &bull;
+        Controller: <code id="sevconInfo">-</code> &bull;
+        Last EMCY: <code id="lastEmcy">-</code>
+      </p>
+      <div class="row compact-row">
+        <label class="opt" id="writesLabel"><input type="checkbox" id="writesEnabled" /> Allow writes</label> &bull;
+        <label class="opt"><input type="checkbox" id="autoLogin" checked /> Log in before SDO reads</label> &bull;
+        <label class="opt"><input type="checkbox" id="emcyMonitor" checked /> Show EMCY / NMT</label> &bull;
+        <span class="muted">Diag address: <code id="diagAddress">743 763</code></span>
+      </div>
+
+      <h2>Console</h2>
+      <pre id="cliConsole" aria-live="polite"></pre>
+      <div class="row">
+        <span class="prompt">&gt;</span>
+        <input id="cliInput" autocomplete="off" spellcheck="false" placeholder="command, e.g. ?  dtc  faults  r 1018 02" />
+        <button id="cliRun">Run</button>
+        <button id="cliClear">Clear</button>
+        <button id="cliSave">Save log</button>
+      </div>
+      <p class="hint">Enter runs the line; Up / Down recall earlier lines; several commands can be separated with <code>;</code>. Buttons with an amber border change an ECU and need <em>Allow writes</em>.</p>
+
+      <details id="panelDtc" open>
+        <summary>Cluster fault codes</summary>
+        <div class="body">
+          <div class="row">
+            <button data-cli="dtc" title="10 C0, 21 13, 10 81 on 743/763, decoded">Read fault codes</button>
+            <button data-cli="dtc uds" title="10 03, 19 02 FF, 10 01">Read (UDS 19 02)</button>
+            <button data-cli="vin">Read VIN</button>
+            <button data-cli="dtc clear" class="write" data-confirm="Clear all fault codes stored in the instrument cluster? Record them first: this can't be undone.">Clear fault codes</button>
+          </div>
+          <p class="hint">Reads the instrument cluster (Renault "TDB") on 743/763. Each fault shows its ECU / DTC numbers, flags (FailPresent = active now) and the freeze frame: odometer, speed, SOC and 12 V voltage when it was recorded.</p>
+        </div>
+      </details>
+
+      <details id="panelDiag">
+        <summary>Diagnostic request (ISO-TP)</summary>
+        <div class="body">
+          <div class="row">
+            <label class="muted" for="diagPreset">ECU:</label>
+            <select id="diagPreset" class="compact-select">
+              <option value="743 763">Cluster 743 / 763</option>
+              <option value="79B 7BB">BMS 79B / 7BB</option>
+              <option value="792 793">Charger 792 / 793</option>
+              <option value="custom">Custom</option>
+            </select>
+            <span class="field">send ID<input id="diagTx" class="num" value="743" /></span>
+            <span class="field">receive ID<input id="diagRx" class="num" value="763" /></span>
+            <span class="field">request (hex)<input id="diagReq" list="diagReqList" style="width:10rem" value="2113" /></span>
+            <datalist id="diagReqList">
+              <option value="10C0">Renault extended session</option>
+              <option value="2113">cluster fault block</option>
+              <option value="2181">cluster VIN</option>
+              <option value="2180">identification</option>
+              <option value="2161">BMS battery health</option>
+              <option value="1081">default session</option>
+              <option value="1003">UDS extended session</option>
+              <option value="1902FF">UDS fault codes</option>
+            </datalist>
+            <button id="diagRun">Send</button>
+          </div>
+          <div class="row"><span class="muted">CLI:</span> <code class="cli-preview" id="diagPreview"></code></div>
+          <p class="hint">Requests other than reads and session changes (e.g. <code>14</code> clear, <code>2E</code> write, <code>31</code> routine, <code>11</code> reset) need <em>Allow writes</em>.</p>
+        </div>
+      </details>
+
+      <details id="panelSevcon">
+        <summary>SEVCON diagnostics</summary>
+        <div class="body">
+          <div class="row">
+            <button data-cli="r 1018 02" title="0x0712302D Twizy 80, 0x0712301B Twizy 45">Controller type</button>
+            <button data-cli="rs 100a 00" title="0712.0003 or higher = tuning-locked">Firmware</button>
+            <button data-cli="rs 1008 00">Device name</button>
+            <button data-cli="r 1001 00">Error register</button>
+            <button data-cli="r 5110 00" title="5 = operational, 127 = pre-operational">State</button>
+            <button data-cli="status">Status</button>
+          </div>
+          <div class="row">
+            <button data-cli="faults">Active faults</button>
+            <button data-cli="logs fault">Fault log</button>
+            <button data-cli="logs system">System log</button>
+            <button data-cli="logs counters">Event counters</button>
+            <button data-cli="logs minmax">Min / max</button>
+            <span class="field">fault ID (hex)<input id="ftextId" class="num" value="4681" /></span>
+            <button id="ftextRun">Fault text</button>
+          </div>
+          <div class="row">
+            <button data-cli="login">Log in</button>
+            <button data-cli="logout">Log out</button>
+          </div>
+          <p class="hint">Reading registers logs in to the controller first (access level 4), as Twizy-Cfg does, unless <em>Log in before SDO reads</em> is off. The controller records every login in its event log.</p>
+        </div>
+      </details>
+
+      <details id="panelSdo">
+        <summary>SDO registers</summary>
+        <div class="body">
+          <div class="row">
+            <span class="field">index (hex)<input id="sdoIndex" class="num" value="2920" /></span>
+            <span class="field">sub (hex)<input id="sdoSub" class="num" value="03" /></span>
+            <span class="field">value (dec)<input id="sdoValue" class="num" value="" placeholder="for w" /></span>
+            <button data-sdo="r">Read</button>
+            <button data-sdo="rs">Read string</button>
+            <button data-sdo="w" class="write">Write</button>
+            <button data-sdo="wo" class="write">Write only</button>
+            <button data-cli="p" class="write">Pre-op</button>
+            <button data-cli="o" class="write">Op</button>
+          </div>
+          <div class="row"><span class="muted">CLI:</span> <code class="cli-preview" id="sdoPreview"></code></div>
+          <p class="hint">Negative values must be entered as the two's complement (Integer16 &minus;1 = 65535). Writing selector objects (0x5300.02, 0x4101, 0x4111, 0x5610.01) only picks an entry to read and needs no write permission.</p>
+        </div>
+      </details>
+
+      <details id="panelTuning">
+        <summary>Tuning</summary>
+        <div class="body">
+          <p class="hint">Leave a field blank for the default. Speed, power, torque maps and brake light switch the controller to pre-op mode and back, so the car must be on but not in GO; speed and power take effect after a power cycle. Controllers with firmware <code>0712.0003</code> or later (from about 06/2016) refuse tuning writes.</p>
+          <div id="tuningTable"></div>
+          <div class="row">
+            <button id="tuningFromWs">Fill from working set</button>
+            <button data-cli="info">Show working set</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="panelProfiles">
+        <summary>Profiles</summary>
+        <div class="body">
+          <div class="row">
+            <label class="muted" for="profileSlot">Profile:</label>
+            <select id="profileSlot" class="compact-select">
+              <option value="">working set</option>
+              <option value="1">slot 1</option>
+              <option value="2">slot 2</option>
+              <option value="3">slot 3</option>
+              <option value="0">0 (defaults)</option>
+            </select>
+            <button data-profile="info">Info</button>
+            <button data-profile="get">Get base64</button>
+            <button data-profile="save">Save working set</button>
+            <button data-profile="load" class="write">Load &amp; apply</button>
+            <button data-profile="reset" class="write" data-confirm="Reset this profile to the defaults? For the working set this applies the default settings to the controller.">Reset</button>
+          </div>
+          <div class="row">
+            <input id="profileB64" class="wide cli-preview" placeholder="base64 profile (64 characters), e.g. from get or the Twizy profile editor" />
+          </div>
+          <div class="row">
+            <button data-profile="set" class="write">Set from base64</button>
+            <span class="muted">CLI:</span> <code class="cli-preview" id="profilePreview"></code>
+          </div>
+          <p class="hint">Slots 1&ndash;3 are kept in this browser (Twizy-Cfg keeps them in the Arduino EEPROM). Saving or setting a slot doesn't touch the car; applying the working set or loading a slot writes to the controller. Base64 profiles are compatible with Twizy-Cfg and OVMS.</p>
+        </div>
+      </details>
+
+      <details id="serialConsolePanel">
+        <summary class="muted">Serial console (SLCAN traffic)</summary>
+        <div class="body">
+          <label class="opt"><input type="checkbox" id="serialAllRx" /> Show all received frames (not only diagnostic replies)</label>
+          <pre id="serialConsole">waiting for serial traffic...</pre>
+        </div>
+      </details>
+
+      <p class="muted">
+        Build: <code id="appVersion">loading...</code> &bull; <a href="https://github.com/ianrmurphy/Twizy_CAN/tree/main/pwa">source and notes</a>
+      </p>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="globals.js"></script>
+    <script src="sevcon-faults.js"></script>
+    <script src="canbus.js"></script>
+    <script src="diag-tables.js"></script>
+    <script src="slcan.js"></script>
+    <script src="sdo.js"></script>
+    <script src="isotp.js"></script>
+    <script src="tuning.js"></script>
+    <script src="cli.js"></script>
+    <script src="sim-dictionary.js"></script>
+    <script src="sim.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
