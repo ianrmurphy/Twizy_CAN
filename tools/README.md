@@ -1,6 +1,6 @@
 # Twizy cluster fault-code reader (PEAK PCAN-USB, Windows)
 
-[`twizy_cluster_dtc.py`](twizy_cluster_dtc.py) reads the fault codes (DTCs) stored in the Renault Twizy instrument cluster, using a PEAK PCAN-USB adapter on the OBD socket. It is a command-line tool and needs no DDT4ALL or Renault software.
+[`twizy_cluster_dtc.py`](twizy_cluster_dtc.py) reads the fault codes (DTCs) stored in the Renault Twizy instrument cluster, using a PEAK PCAN-USB adapter on the OBD socket. It is a command-line tool and needs no DDT4ALL or Renault software. To read the same data with a Twizy-Cfg Arduino instead, see [`procedures/Cluster_fault_codes_Arduino_TwizyCfg.md`](../procedures/Cluster_fault_codes_Arduino_TwizyCfg.md).
 
 ## Install (once)
 
@@ -48,7 +48,7 @@ Each stored fault shows:
   - `FailPresent`: the fault is active now.
   - `G1` / `G2`: first or second gravity telltale.
   - `ServKey`: service-key telltale.
-  - `Customer`: visible to the customer.
+  - `Customer`: whether the fault is shown to the driver. OVMS isn't sure which value means shown.
   - `Memorize`: stored.
   - `Bt`, `Ef`, `Dc`, `DNS`: meaning unknown.
 - **Freeze-frame data:** odometer (km), speed, battery SOC (%) and 12 V battery voltage at the time the fault was recorded, plus a time counter and ignition cycle.

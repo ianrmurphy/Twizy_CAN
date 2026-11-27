@@ -34,7 +34,7 @@ Stages A, B and D only listen to the bus. Stage C transmits requests and is opti
 Faults that look like controller faults but come from elsewhere:
 
 - **Battery power limits:** the battery controller (BMS) can cut power without any SEVCON fault. Watch `0x424` (`BMS_MaxDrivePower`, `BMS_MaxRecupPower`) and the BMS alerts in `0x628`.
-- **Cluster fault codes:** Renault's own fault codes, kept by the instrument cluster, need a UDS request on `0x743`/`0x763`, which BUSMASTER doesn't do easily. Read them with [`tools/twizy_cluster_dtc.py`](../tools/twizy_cluster_dtc.py), which uses the same PEAK adapter (close BUSMASTER first so the channel is free), or with OVMS (`xrt dtc show`).
+- **Cluster fault codes:** Renault's own fault codes, kept by the instrument cluster, need a UDS request on `0x743`/`0x763`, which BUSMASTER doesn't do easily. Read them with [`tools/twizy_cluster_dtc.py`](../tools/twizy_cluster_dtc.py), which uses the same PEAK adapter (close BUSMASTER first so the channel is free), with a Twizy-Cfg Arduino ([`Cluster_fault_codes_Arduino_TwizyCfg.md`](Cluster_fault_codes_Arduino_TwizyCfg.md)), or with OVMS (`xrt dtc show`).
 
 ---
 
