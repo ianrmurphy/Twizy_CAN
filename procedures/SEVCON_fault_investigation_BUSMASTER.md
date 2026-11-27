@@ -69,7 +69,9 @@ Faults that look like controller faults but come from elsewhere:
   - `derived/sevcon_fault_codes.csv`.
   - Optionally `derived/Renault_Twizy_consolidated.dbc`, for the Python analysis in Stage D.
 
-> **Known DBF limitation.** The BUSMASTER file decodes all 11 signals of the EMCY frame `0x081` and names its CANopen error categories. However, the **SEVCON fault-ID names are missing**, because BUSMASTER's converter dropped that value table. BUSMASTER therefore shows `SEVCON_FaultId` as a number. Look it up in `sevcon_fault_codes.csv`, using the `FaultId_hex` column or the raw `EMCY_bytes_3_4` column. The `.dbc` has the names.
+> **Fault names in the DBF.** The BUSMASTER file decodes all 11 signals of the EMCY frame `0x081`. It names the CANopen error categories and the 160 SEVCON fault IDs, and shows each ID with its hex code, message and severity, e.g. `0x4681 Unit in preoperational [Warning]`. The CSV adds the description and recommended action. An ID that isn't in the list shows as a number: read its text from the controller (C3).
+>
+> **If you reconvert the DBC yourself,** BUSMASTER's converter silently drops the fault-ID names and the `VBMS_Type` names again, because the fault-ID line is too long for it. Restore them with `python -I derived\tools\add_dbf_value_tables.py <dbc> <dbf> <dbf>`.
 
 ---
 
@@ -138,7 +140,7 @@ BUSMASTER menu labels vary slightly between versions. The paths below are for 3.
 For every `0x081` frame in the log or message window, fill in a row of the findings record (§9).
 
 1. **Is it a clear?** `SEVCON_EMCY_ErrorCode` = `0x0000` means "error reset": the previous fault cleared. Note the time.
-2. **Fault ID:** read `SEVCON_FaultId` (or raw bytes 3–4, low byte first). Look it up in `sevcon_fault_codes.csv` for severity, message, description and recommended action.
+2. **Fault ID:** read `SEVCON_FaultId` (or raw bytes 3–4, low byte first). BUSMASTER shows its hex code, message and severity. Look it up in `sevcon_fault_codes.csv` for the description and recommended action.
 3. **Category and register:** note `SEVCON_EMCY_ErrorCode`, e.g. `0x1000` generic, `0x5000` device hardware. Note which `SEVCON_ErrReg_*` bits are set: generic, current, voltage, temperature, communication.
 4. **Extra data:** note bytes 5–7 (`SEVCON_EMCY_ExtraData`) raw. Their meaning isn't known, so recording them helps decode them later.
 
@@ -316,7 +318,7 @@ Copy the terminal output into the findings record (§9), or use PuTTY with sessi
    - only during charging;
    - repeated contactor faults;
    - heartbeat gaps (supply dips).
-4. **Optional, with fault names via the DBC:** export the log to ASC (*Tools → Format Converter*, BUSMASTER log → ASC) and decode it with Python. The DBC carries the fault-ID names that the DBF lacks:
+4. **Optional, scripted analysis via the DBC:** export the log to ASC (*Tools → Format Converter*, BUSMASTER log → ASC) and decode it with Python. The DBC gives the same fault-ID names as the DBF:
 
 ```python
 import can, cantools

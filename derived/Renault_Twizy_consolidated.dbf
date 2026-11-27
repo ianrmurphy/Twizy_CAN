@@ -53,6 +53,166 @@
 [START_SIGNALS] SEVCON_ErrReg_Bit6,1,3,6,B,1,0,1,0,1,,,TESTER
 [START_SIGNALS] SEVCON_ErrReg_Manufacturer,1,3,7,B,1,0,1,0,1,,,TESTER
 [START_SIGNALS] SEVCON_FaultId,16,4,0,U,65535,0,1,0,1,,,TESTER
+[VALUE_DESCRIPTION] "0x4481 Handbrake Fault [Warning]",17537
+[VALUE_DESCRIPTION] "0x4541 Fan Fault [Warning]",17729
+[VALUE_DESCRIPTION] "0x4545 Isolation Fault [Warning]",17733
+[VALUE_DESCRIPTION] "0x4546 No Motor Speed Signal [Warning]",17734
+[VALUE_DESCRIPTION] "0x4581 Throttle Fault (Warn) [Warning]",17793
+[VALUE_DESCRIPTION] "0x4582 Safety Case 1 [Warning]",17794
+[VALUE_DESCRIPTION] "0x4583 Safety Case 2 [Warning]",17795
+[VALUE_DESCRIPTION] "0x4584 Analogue Output Over Current (warn) [Warning]",17796
+[VALUE_DESCRIPTION] "0x4585 Analogue Output Off with Failsafe (warn) [Warning]",17797
+[VALUE_DESCRIPTION] "0x4586 Analogue Output Over Temperature (warn) [Warning]",17798
+[VALUE_DESCRIPTION] "0x4587 Analogue Output Under Current (warn) [Warning]",17799
+[VALUE_DESCRIPTION] "0x4588 Analogue Output Short Circuit (warn) [Warning]",17800
+[VALUE_DESCRIPTION] "0x45C1 BDI Warning [Warning]",17857
+[VALUE_DESCRIPTION] "0x45C2 BDI Cutout [Warning]",17858
+[VALUE_DESCRIPTION] "0x45C3 Low Battery Cut [Warning]",17859
+[VALUE_DESCRIPTION] "0x45C4 High Battery Cut [Warning]",17860
+[VALUE_DESCRIPTION] "0x45C5 High Capacitor Cut [Warning]",17861
+[VALUE_DESCRIPTION] "0x45C6 Vbat below rated min [Warning]",17862
+[VALUE_DESCRIPTION] "0x45C7 Vbat above rated max [Warning]",17863
+[VALUE_DESCRIPTION] "0x45C8 Vcap above rated max [Warning]",17864
+[VALUE_DESCRIPTION] "0x45C9 Motor in low voltage cutback [Warning]",17865
+[VALUE_DESCRIPTION] "0x45CA Motor in high voltage cutback [Warning]",17866
+[VALUE_DESCRIPTION] "0x4601 Device too cold [Warning]",17921
+[VALUE_DESCRIPTION] "0x4602 Device too hot [Warning]",17922
+[VALUE_DESCRIPTION] "0x4603 Motor in thermal cutback [Warning]",17923
+[VALUE_DESCRIPTION] "0x4604 Motor too cold [Warning]",17924
+[VALUE_DESCRIPTION] "0x4681 Unit in preoperational [Warning]",18049
+[VALUE_DESCRIPTION] "0x4682 IO can't init [Warning]",18050
+[VALUE_DESCRIPTION] "0x4683 RPDO Timeout (warning) [Warning]",18051
+[VALUE_DESCRIPTION] "0x46C1 Encoder Alignment Warning [Warning]",18113
+[VALUE_DESCRIPTION] "0x4701 CAN warning [Warning]",18177
+[VALUE_DESCRIPTION] "0x4781 CANopen anon EMCY level 1 [Warning]",18305
+[VALUE_DESCRIPTION] "0x47C1 Vehicle Service Required [Warning]",18369
+[VALUE_DESCRIPTION] "0x4881 Seat Fault [Drive inhibit]",18561
+[VALUE_DESCRIPTION] "0x4882 Two Direction Fault [Drive inhibit]",18562
+[VALUE_DESCRIPTION] "0x4883 SRO Fault [Drive inhibit]",18563
+[VALUE_DESCRIPTION] "0x4884 Sequence Fault [Drive inhibit]",18564
+[VALUE_DESCRIPTION] "0x4885 FS1 Recycle Fault [Drive inhibit]",18565
+[VALUE_DESCRIPTION] "0x4886 Inch Fault [Drive inhibit]",18566
+[VALUE_DESCRIPTION] "0x4887 Overload Fault [Drive inhibit]",18567
+[VALUE_DESCRIPTION] "0x4888 Raised and Tilted Fault [Drive inhibit]",18568
+[VALUE_DESCRIPTION] "0x4889 Pothole Fault [Drive inhibit]",18569
+[VALUE_DESCRIPTION] "0x488A Traction Inhibit Fault [Drive inhibit]",18570
+[VALUE_DESCRIPTION] "0x488B Illegal Mode Change Fault [Drive inhibit]",18571
+[VALUE_DESCRIPTION] "0x488C Tilt Sensor Fault [Drive inhibit]",18572
+[VALUE_DESCRIPTION] "0x488D Belly fault [Drive inhibit]",18573
+[VALUE_DESCRIPTION] "0x488E Mom dir fault [Drive inhibit]",18574
+[VALUE_DESCRIPTION] "0x4941 Low Oil [Drive inhibit]",18753
+[VALUE_DESCRIPTION] "0x4942 PST Fault [Drive inhibit]",18754
+[VALUE_DESCRIPTION] "0x4981 Throttle Fault [Drive inhibit]",18817
+[VALUE_DESCRIPTION] "0x49C1 Slope Current Cutback Fault [Drive inhibit]",18881
+[VALUE_DESCRIPTION] "0x49C2 Entering Cutback [Drive inhibit]",18882
+[VALUE_DESCRIPTION] "0x4A01 Cutback [Drive inhibit]",18945
+[VALUE_DESCRIPTION] "0x4A81 RPDO Timeout (drive inhibit) [Drive inhibit]",19073
+[VALUE_DESCRIPTION] "0x4B01 CAN off bus (drive inhibit) [Drive inhibit]",19201
+[VALUE_DESCRIPTION] "0x4B02 Ren Data [Drive inhibit]",19202
+[VALUE_DESCRIPTION] "0x4B81 CANopen anon EMCY level 2 [Drive inhibit]",19329
+[VALUE_DESCRIPTION] "0x4C41 Too many slaves [Severe]",19521
+[VALUE_DESCRIPTION] "0x4D41 Motor Isolation Fault [Severe]",19777
+[VALUE_DESCRIPTION] "0x4D42 Motor Open Circuit Fault [Severe]",19778
+[VALUE_DESCRIPTION] "0x4DC3 Power Supply Critical [Severe]",19907
+[VALUE_DESCRIPTION] "0x4E81 RPDO Timeout (severe) [Severe]",20097
+[VALUE_DESCRIPTION] "0x4F01 Unexpected slave state [Severe]",20225
+[VALUE_DESCRIPTION] "0x4F02 EMCY send failed [Severe]",20226
+[VALUE_DESCRIPTION] "0x4F41 Internal Fault [Severe]",20289
+[VALUE_DESCRIPTION] "0x4F42 Out of memory [Severe]",20290
+[VALUE_DESCRIPTION] "0x4F43 General DSP error [Severe]",20291
+[VALUE_DESCRIPTION] "0x4F44 Timer Failed [Severe]",20292
+[VALUE_DESCRIPTION] "0x4F45 Queue Error [Severe]",20293
+[VALUE_DESCRIPTION] "0x4F46 Scheduler Error [Severe]",20294
+[VALUE_DESCRIPTION] "0x4F47 DSP Heartbeat Error [Severe]",20295
+[VALUE_DESCRIPTION] "0x4F48 I/O SS Error [Severe]",20296
+[VALUE_DESCRIPTION] "0x4F49 GIO SS Error [Severe]",20297
+[VALUE_DESCRIPTION] "0x4F4A LCM SS Error [Severe]",20298
+[VALUE_DESCRIPTION] "0x4F4B LCP SS Error [Severe]",20299
+[VALUE_DESCRIPTION] "0x4F4C OBD SS Error [Severe]",20300
+[VALUE_DESCRIPTION] "0x4F4D VA SS Error [Severe]",20301
+[VALUE_DESCRIPTION] "0x4F4E DMC SS Error [Severe]",20302
+[VALUE_DESCRIPTION] "0x4F4F TracApp SS Error [Severe]",20303
+[VALUE_DESCRIPTION] "0x4F50 New Powerframe Detected [Severe]",20304
+[VALUE_DESCRIPTION] "0x4F51 DSP Not Detected [Severe]",20305
+[VALUE_DESCRIPTION] "0x4F52 DSP Comms Error [Severe]",20306
+[VALUE_DESCRIPTION] "0x4F53 App Manager SS Error [Severe]",20307
+[VALUE_DESCRIPTION] "0x4F54 Autozero range error [Severe]",20308
+[VALUE_DESCRIPTION] "0x4F55 DSP parameter error [Severe]",20309
+[VALUE_DESCRIPTION] "0x4F56 Motor in wrong direction [Severe]",20310
+[VALUE_DESCRIPTION] "0x4F57 Motor stalled [Severe]",20311
+[VALUE_DESCRIPTION] "0x4F81 CANopen anon EMCY level 3 [Severe]",20353
+[VALUE_DESCRIPTION] "0x5041 Bad NVM Data [Very severe]",20545
+[VALUE_DESCRIPTION] "0x5042 VPDO Out of Range [Very severe]",20546
+[VALUE_DESCRIPTION] "0x5043 Static Range Error [Very severe]",20547
+[VALUE_DESCRIPTION] "0x5044 Dynamic Range Error [Very severe]",20548
+[VALUE_DESCRIPTION] "0x5045 Auto-configuration Fault [Very severe]",20549
+[VALUE_DESCRIPTION] "0x5081 Invalid Steer Switches [Very severe]",20609
+[VALUE_DESCRIPTION] "0x5101 Line Contactor o/c [Very severe]",20737
+[VALUE_DESCRIPTION] "0x5102 Line Contactor welded [Very severe]",20738
+[VALUE_DESCRIPTION] "0x5141 Beltloader Fault [Very severe]",20801
+[VALUE_DESCRIPTION] "0x5142 Ren Signal [Very severe]",20802
+[VALUE_DESCRIPTION] "0x5143 VERLOG [Very severe]",20803
+[VALUE_DESCRIPTION] "0x5181 Digital Input Wire Off [Very severe]",20865
+[VALUE_DESCRIPTION] "0x5182 Analogue Input Wire Off [Very severe]",20866
+[VALUE_DESCRIPTION] "0x5183 Analogue Output Over Current [Very severe]",20867
+[VALUE_DESCRIPTION] "0x5184 Analogue Output On with No Failsafe [Very severe]",20868
+[VALUE_DESCRIPTION] "0x5185 Analogue Output Off with Failsafe [Very severe]",20869
+[VALUE_DESCRIPTION] "0x5186 Analogue Output Over Temperature [Very severe]",20870
+[VALUE_DESCRIPTION] "0x5187 Analogue Output Under Current [Very severe]",20871
+[VALUE_DESCRIPTION] "0x5188 Analogue Output Short Circuit [Very severe]",20872
+[VALUE_DESCRIPTION] "0x51C1 Power Supply Interrupt [Very severe]",20929
+[VALUE_DESCRIPTION] "0x51C2 Capacitor Precharge Failure [Very severe]",20930
+[VALUE_DESCRIPTION] "0x5201 Heatsink overtemp [Very severe]",20993
+[VALUE_DESCRIPTION] "0x52C1 DSP Encoder Fault [Very severe]",21185
+[VALUE_DESCRIPTION] "0x52C2 DSP Overcurrent Fault [Very severe]",21186
+[VALUE_DESCRIPTION] "0x52C3 DSP Control Fault [Very severe]",21187
+[VALUE_DESCRIPTION] "0x52C4 Motor Overspeed Fault [Very severe]",21188
+[VALUE_DESCRIPTION] "0x52C5 Encoder Alignment Severe [Very severe]",21189
+[VALUE_DESCRIPTION] "0x5301 CANBUS Fault [Very severe]",21249
+[VALUE_DESCRIPTION] "0x5302 Bootup not received [Very severe]",21250
+[VALUE_DESCRIPTION] "0x5303 LPRX queue overrun [Very severe]",21251
+[VALUE_DESCRIPTION] "0x5304 LPTX queue overrun [Very severe]",21252
+[VALUE_DESCRIPTION] "0x5305 HPRX queue overrun [Very severe]",21253
+[VALUE_DESCRIPTION] "0x5306 HPTX queue overrun [Very severe]",21254
+[VALUE_DESCRIPTION] "0x5307 CAN overrun [Very severe]",21255
+[VALUE_DESCRIPTION] "0x5308 CAN off bus [Very severe]",21256
+[VALUE_DESCRIPTION] "0x5309 Nodeguarding Failed [Very severe]",21257
+[VALUE_DESCRIPTION] "0x530A Short PDO received [Very severe]",21258
+[VALUE_DESCRIPTION] "0x530B CANopen Heartbeat Failed [Very severe]",21259
+[VALUE_DESCRIPTION] "0x530C CANopen slave in wrong state [Very severe]",21260
+[VALUE_DESCRIPTION] "0x530D CAN ESTAT set [Very severe]",21261
+[VALUE_DESCRIPTION] "0x530E SDO HDL Error [Very severe]",21262
+[VALUE_DESCRIPTION] "0x530F SDO Timeout Error [Very severe]",21263
+[VALUE_DESCRIPTION] "0x5310 SDO Abort Error [Very severe]",21264
+[VALUE_DESCRIPTION] "0x5311 SDO State Error [Very severe]",21265
+[VALUE_DESCRIPTION] "0x5312 SDO Toggle Error [Very severe]",21266
+[VALUE_DESCRIPTION] "0x5313 SDO Rec Error [Very severe]",21267
+[VALUE_DESCRIPTION] "0x5314 SDO Len Error [Very severe]",21268
+[VALUE_DESCRIPTION] "0x5315 SDO Send Error [Very severe]",21269
+[VALUE_DESCRIPTION] "0x5316 SDO unknown event [Very severe]",21270
+[VALUE_DESCRIPTION] "0x5317 SDO Bad SRC [Very severe]",21271
+[VALUE_DESCRIPTION] "0x5318 SDO bad error number [Very severe]",21272
+[VALUE_DESCRIPTION] "0x5319 Motor slave in wrong state [Very severe]",21273
+[VALUE_DESCRIPTION] "0x531A Ren Protocol [Very severe]",21274
+[VALUE_DESCRIPTION] "0x5341 Invalid DSP Protocol [Very severe]",21313
+[VALUE_DESCRIPTION] "0x5342 OSC Watchdog Fault [Very severe]",21314
+[VALUE_DESCRIPTION] "0x5343 Fault List Overflow [Very severe]",21315
+[VALUE_DESCRIPTION] "0x5344 DSP SPI Comms Fault [Very severe]",21316
+[VALUE_DESCRIPTION] "0x5381 CANopen anon EMCY level 4 [Very severe]",21377
+[VALUE_DESCRIPTION] "0x5441 Incompatible hardware version [Return to base]",21569
+[VALUE_DESCRIPTION] "0x5442 Calibration Fault [Return to base]",21570
+[VALUE_DESCRIPTION] "0x54C1 DP Overvoltage [Return to base]",21697
+[VALUE_DESCRIPTION] "0x54C2 DSP Powerframe Fault [Return to base]",21698
+[VALUE_DESCRIPTION] "0x54C3 MOSFET s/c M1>B+ [Return to base]",21699
+[VALUE_DESCRIPTION] "0x54C4 MOSFET s/c M1>B- [Return to base]",21700
+[VALUE_DESCRIPTION] "0x54C5 MOSFET s/c M2>B+ [Return to base]",21701
+[VALUE_DESCRIPTION] "0x54C6 MOSFET s/c M2>B- [Return to base]",21702
+[VALUE_DESCRIPTION] "0x54C7 MOSFET s/c M3>B+ [Return to base]",21703
+[VALUE_DESCRIPTION] "0x54C8 MOSFET s/c M3>B- [Return to base]",21704
+[VALUE_DESCRIPTION] "0x54C9 MOSFET s/c checks incomplete [Return to base]",21705
+[VALUE_DESCRIPTION] "0x54CA Pump Mosfet S/C [Return to base]",21706
+[VALUE_DESCRIPTION] "0x5741 Invalid Powerframe Rating [Return to base]",22337
+[VALUE_DESCRIPTION] "0x5781 CANopen anon EMCY level 5 [Return to base]",22401
 [START_SIGNALS] SEVCON_EMCY_ExtraData,24,6,0,U,16777215,0,1,0,1,,,TESTER
 [END_MSG]
 
@@ -263,6 +423,9 @@
 [START_MSG] VBMS_700_ExtInfo,1792,8,7,0,S,BMS
 [START_SIGNALS] VBMS_State1,8,1,0,U,255,0,0,0,1,,,
 [START_SIGNALS] VBMS_Type,3,2,5,U,7,0,0,0,1,,,
+[VALUE_DESCRIPTION] "VirtualBMS",0
+[VALUE_DESCRIPTION] "eDriverBMS",1
+[VALUE_DESCRIPTION] "OriginalBMS",7
 [START_SIGNALS] VBMS_ErrorCode,5,2,0,U,31,0,0,0,1,,,
 [START_SIGNALS] VBMS_CellV15,12,4,4,U,4095,0,0,0,0.005,V,,
 [START_SIGNALS] VBMS_CellV16,12,5,0,U,4095,0,0,0,0.005,V,,

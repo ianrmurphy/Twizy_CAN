@@ -10,7 +10,7 @@ Renault Twizy CAN bus research plus diagnostic tooling, published at github.com/
 |---|---|
 | `INDEX.md` | Source catalogue with A–D grades, model-year timeline, discrepancies, message quick reference |
 | `derived/Renault_Twizy_consolidated.dbc` | Consolidated DBC v0.2: 29 messages, 113 signals, confidence tags `[A]/[B]/[C]` in signal comments; SEVCON EMCY fault decoding |
-| `derived/*.dbf`, `*.log` | BUSMASTER database. **The user converts it themselves** (BUSMASTER 3.2.2); don't regenerate it |
+| `derived/*.dbf`, `*.log` | BUSMASTER database. **The user converts it themselves** (BUSMASTER 3.2.2); don't regenerate it. The `SEVCON_FaultId` and `VBMS_Type` value descriptions were added afterwards with `derived/tools/add_dbf_value_tables.py` |
 | `derived/validation_report.md`, `derived/tools/` | DBC validation and the fault-CSV generator |
 | `procedures/` | BUSMASTER SEVCON fault procedure (§7.3: Twizy-Cfg option for Stage C); Twizy-Cfg Arduino cluster DTC procedure |
 | `tools/twizy_cluster_dtc.py` | Read-only cluster DTC reader for PEAK PCAN-USB (python-can) |
@@ -20,7 +20,7 @@ Renault Twizy CAN bus research plus diagnostic tooling, published at github.com/
 ## Status and open items (as of 2026-11-27, commit 924ef81)
 
 - **Nothing has been tried on a real car or adapter yet**: not the DBC on live traffic, the procedures, the PEAK tool or the PWA. Say so in any summary, and treat first real results as the thing to check against.
-- The BUSMASTER converter silently dropped the `SEVCON_FaultId` value table (one ~7,600-character `VAL_` line) from the `.dbf`. The user set this aside ("ignore for now"); don't raise it unprompted.
+- The BUSMASTER converter reads the DBC with a 6,000-character line buffer. It stopped at the ~7,600-character `SEVCON_FaultId` `VAL_` line, so that table and `VBMS_Type` (the line after it) were missing from the `.dbf`. Both were restored with `derived/tools/add_dbf_value_tables.py` (insert-only, idempotent). Rerun it after any reconversion. Loading the restored `.dbf` in BUSMASTER hasn't been tried yet.
 - The user's hardware: PEAK PCAN-USB, SLCAN serial adapters, a working Twizy-Cfg Arduino (Arduino + MCP2515), BUSMASTER. Host is Windows/PowerShell.
 
 ## Conventions
@@ -80,6 +80,7 @@ DBC validation. `pylib` is git-ignored. Section C of the report is skipped when 
 
 - `python pwa/tools/make_tables.py` regenerates `pwa/sevcon-faults.js` and `pwa/sim-dictionary.js`.
 - `python -I derived/tools/make_fault_csv.py <rt_sevcon_faults.cpp> <out.csv>` regenerates the fault CSV.
+- `python -I derived/tools/add_dbf_value_tables.py <dbc> <dbf> <out.dbf> [--check]` adds any DBC value tables missing from a BUSMASTER `.dbf`, by inserting lines only.
 - The DBC must load in cantools with `strict=True`, so there can be no overlapping signals.
 - `python -I` ignores `PYTHONIOENCODING`, so on Windows (cp1252) write the output to a file or call `sys.stdout.reconfigure(encoding="utf-8")`. From Git Bash, pass Windows paths to Python (`cygpath -w`).
 
