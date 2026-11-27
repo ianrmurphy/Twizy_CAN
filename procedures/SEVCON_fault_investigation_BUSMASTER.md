@@ -12,7 +12,7 @@ The procedure has four stages:
 
 - **Stage A:** listen and record.
 - **Stage B:** decode and correlate the faults.
-- **Stage C** (optional): query the controller directly.
+- **Stage C** (optional): query the controller directly, by hand in BUSMASTER or with the Twizy-Cfg Arduino shell.
 - **Stage D:** analyse the log offline.
 
 Stages A, B and D only listen to the bus. Stage C transmits requests and is optional.
@@ -47,7 +47,7 @@ Faults that look like controller faults but come from elsewhere:
    - write any other SEVCON object;
    - write the login object `0x5000`;
    - write the log-reset flags (`0x4100.01`, `0x4110.01`, `0x4300.01`). Clearing the logs destroys evidence.
-4. **Logins are recorded.** Every login to the SEVCON is recorded in its event log (Twizy-Cfg README). This procedure doesn't log in. If you use OVMS or Twizy-Cfg to read logs that need a login, that access will show in the controller's history. Consider this if the car or battery is leased or under warranty.
+4. **Logins are recorded.** Every login to the SEVCON is recorded in its event log (Twizy-Cfg README). The BUSMASTER route doesn't log in. The optional Twizy-Cfg route for Stage C (§7.3) does, and so does OVMS: that access will show in the controller's history. Consider this if the car or battery is leased or under warranty.
 5. **Don't add bus termination.** The vehicle bus is already terminated; switch off the interface's 120 Ω terminator if it has one.
 6. **Bus speed is 500 kbit/s.** The wrong bit rate causes error frames, which can disturb the car.
 
@@ -179,7 +179,7 @@ For every `0x081` frame in the log or message window, fill in a row of the findi
 Use this stage when the fault is no longer active, or when you need the controller's own history. Preconditions:
 
 - Key on, car stationary, not in GO.
-- Listen-only mode **off**.
+- Listen-only mode **off** (for this BUSMASTER route; with Twizy-Cfg, §7.3, it stays on).
 - Logging still running, so the exchange is recorded.
 
 Open *CAN → Transmit Window*, add message `0x601`, standard frame, DLC 8, single shot. Send one request, wait for the `0x581` reply, then send the next.
@@ -220,8 +220,83 @@ Notes:
 
 - The log time stamps use the controller's key-on clock (C7), not the calendar. The exact minute/second byte encoding isn't documented here; OVMS reports it raw.
 - **The standard CANopen error history (`0x1003`) is not implemented on this controller.** Use the logs instead.
-- **If the log objects are refused** (abort `0x08000000`, then `0x5310` = 8 "access level too low"), they need a higher access level. OVMS (`xrt cfg showlogs`) and Twizy-Cfg log in automatically. This procedure deliberately stops here, because a login is recorded in the controller (§2.4).
+- **If the log objects are refused** (abort `0x08000000`, then `0x5310` = 8 "access level too low"), they need a higher access level. OVMS (`xrt cfg showlogs`) and Twizy-Cfg (§7.3) log in automatically. The BUSMASTER route deliberately stops here, because a login is recorded in the controller (§2.4).
 - Live values for context, as named in the fault descriptions: battery voltage `0x5100.01`, capacitor voltage `0x5100.03`, motor temperature `0x4600.03`, throttle `0x2620.00`. These are raw values; see the Gen4 manual or OVMS `rt_sevcon_mon.cpp` for scaling.
+
+### 7.3 Alternative: Stage C with the Twizy-Cfg Arduino shell
+
+If you have a working Twizy-Cfg Arduino (V2 or later, with an MCP2515 CAN module), it can make the Stage C requests from typed commands instead of hand-built frames:
+
+- Text objects (fault text, software version) take one command, where the Transmit window needs the segmented transfer done by hand.
+- When the controller refuses a request, the sketch reads the reason code from `0x5310` itself and prints it.
+
+It is an SDO shell only. It can't capture EMCY frames or any other broadcast, so Stages A, B and D still need BUSMASTER. Command details are in the Twizy-Cfg README ([`sources/05_Twizy-Cfg_SEVCON-CANopen/README.md`](../sources/05_Twizy-Cfg_SEVCON-CANopen/README.md)).
+
+**Before you choose this route:**
+
+1. **It logs in to the controller.** Before its first `r` or `rs`, Twizy-Cfg logs in at access level 4: it writes the password to `0x5000`.
+   - The login is recorded in the controller's event logs (see C5).
+   - Twizy-Cfg has no logout command.
+   - If the login record matters (leased car or battery, warranty claim), use §7.2 instead.
+2. **If the login fails, nothing is read.** For example, the sketch stops with "Unknown controller type" if `0x1018.02` isn't one of the two Twizy controllers.
+3. **The same shell holds the tuning commands.** Type only the commands in the table below. In particular never type:
+   - `set`, `reset`, `load`, `drive`, `recup`, `ramps`, `rampl`, `smooth`, `speed`, `power`, `tsmap` or `brakelight`. On a controller with firmware `0712.0002` or earlier these can change its tuning. `reset` with no argument tries to apply the default profile.
+   - `p` or `o` (they change the controller's state);
+   - `w` or `wo` on any object other than the four selectors in the table.
+4. **A mistyped command also sends a request.** The sketch then sends the controller its "go operational" request (`0x2800` = 0). That changes nothing while the controller is operational.
+
+**Set-up:**
+
+1. Keep BUSMASTER logging as in Stage A, **in listen-only mode**. The Arduino transmits and its CAN module acknowledges frames, so BUSMASTER doesn't need to. The log then holds the whole SDO exchange with timestamps, next to the EMCY frames.
+2. Connect the Arduino to the same bus, for example with an OBD Y-splitter cable.
+3. Use a serial terminal at **1,000,000 baud** with line ending **New Line**. Send one command at a time and wait for the `>` prompt. Pasting several lines at once garbles them.
+4. Key on, car stationary, not in GO.
+
+`<index>` and `<sub>` are hexadecimal. The value in a `w` command is **decimal**: to convert a fault ID, type it into PowerShell as a hex number, e.g. `0x4681` prints `18049`.
+
+| Step | Twizy-Cfg command | Purpose (as in §7.2) |
+|---|---|---|
+| C1 | `r 1018 02` | Controller type: `0x0712302D` Twizy 80, `0x0712301B` Twizy 45 |
+| C1 | `r 1001 00` | Error register |
+| C1 | `rs 100a 00` | Software version. `0712.0003` or higher = tuning-locked. |
+| C2 | `r 5300 01` | Number of active faults *N* |
+| C2 | `w 5300 02 <n>` | Select active fault *n* (0 … *N*−1) |
+| C2 | `r 5300 03` | ID of the selected active fault |
+| C2 | `r 5320 00` | Main fault ID |
+| C3 | `w 5610 01 <id>` | Select a fault ID for its text (decimal) |
+| C3 | `rs 5610 02` | Fault text, e.g. `Preop` for `0x4681` |
+| C4 | `r 4110 02` | Fault log: number of entries |
+| C4 | `w 4111 00 <n>` | Select fault-log entry *n* |
+| C4 | `r 4112 01` … `r 4112 06` | Entry: fault ID, hour, minute/second, data 1–3 |
+| C5 | `r 4100 02`, `w 4101 00 <n>`, `r 4102 01` … `r 4102 06` | System log, same layout as C4 |
+| C6 | `r 4201 01` … `r 4201 06`, then `r 4202 01` … | Event counters 0, 1, … |
+| C7 | `r 5200 01`, `r 5200 02` | Controller key-on clock (hours, minute/second) |
+| – | `r 5100 01`, `r 5100 03`, `r 4600 03`, `r 2620 00` | Live values (raw), as in the §7.2 notes |
+
+C8 isn't needed: the sketch reads `0x5310` itself when the controller refuses a request.
+
+**Reading the output.** Each reply shows the object, the value in hex and, for numbers, the value in decimal. The first read also confirms the login:
+
+```
+> r 1018 02
+Logged into SEVCON, car type: Twizy80
+R:  SDO 0x1018.02: 0x0712302D = 118632493
+
+> rs 100a 00
+RS: 0x100A.00=0712.0002
+
+> w 5300 02 0
+W: OLD: SDO 0x5300.02: 0x0000 = 0 => NEW: 0
+```
+
+| Reply contains | Meaning |
+|---|---|
+| `= <number>` | The value. Fault IDs are shown in hex (`0x4681 = 18049`), so look up the hex form in `sevcon_fault_codes.csv`. |
+| `ABORT … 0x080000xx` | Refused. `xx` is the SEVCON reason code from `0x5310`, in hex (Appendix B): e.g. `0x08000010` is reason 16, cannot read log. The sketch also prints a few in words, such as `ACCESS LEVEL TOO LOW`. |
+| `ABORT …` with any other code | A standard abort code (Appendix B) |
+| `SEVCON OFFLINE` | No reply from the controller: check that the key is on. |
+
+Copy the terminal output into the findings record (§9), or use PuTTY with session logging so you keep a file. With many log entries, OVMS (`xrt cfg showlogs`) reads C2 to C7 in one command. It also logs in to the controller.
 
 ---
 
@@ -265,7 +340,8 @@ Also record:
 - the car: VIN suffix (`0x69F`), odometer (`0x599`) and Twizy 45/80 (C1);
 - the SEVCON software version (C1);
 - the BUSMASTER log file name;
-- the active fault list (C2) and fault log entries (C4).
+- the active fault list (C2) and fault log entries (C4);
+- if Stage C used Twizy-Cfg: that a login was made, at what time, and the terminal log file name.
 
 ---
 
@@ -273,7 +349,8 @@ Also record:
 
 - The fault-ID list (160 IDs) comes from OVMS. If an ID isn't in the CSV, read its text from the controller (C3).
 - EMCY bytes 5–7, error-register bit 6, and the content of `0x629` are not decoded yet. Recording them in §9 is how they will eventually be decoded.
-- The SEVCON logs may need a login (§7.2 notes), which this procedure doesn't perform.
+- The SEVCON logs may need a login (§7.2 notes). The BUSMASTER route doesn't log in; the Twizy-Cfg route (§7.3) does.
+- The Twizy-Cfg route hasn't been tried on a car yet. Its commands and the example output come from the sketch's source code.
 - Renault's own fault codes (the cluster codes) need UDS via `0x743`/`0x763`; use [`tools/twizy_cluster_dtc.py`](../tools/twizy_cluster_dtc.py) or OVMS.
 
 ---
