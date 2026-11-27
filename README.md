@@ -5,11 +5,12 @@ A collection of Renault Twizy CAN bus definitions (CAN IDs, signal encodings and
 - **[INDEX.md](INDEX.md)**: start here. It catalogues the sources, gives each a quality grade, covers the model-year and variant differences, lists the discrepancies between sources and has a message quick-reference.
 - **[derived/Renault_Twizy_consolidated.dbc](derived/Renault_Twizy_consolidated.dbc)**: a consolidated DBC (29 messages, 113 signals), with every signal tagged for confidence. It includes a value table naming the 160 SEVCON fault IDs. No public Twizy DBC existed before this one.
 - **[derived/validation_report.md](derived/validation_report.md)**: the DBC checked against reference frames and real captures.
+- **[procedures/SEVCON_fault_investigation_BUSMASTER.md](procedures/SEVCON_fault_investigation_BUSMASTER.md)**: how to investigate SEVCON motor-controller faults with BUSMASTER, using the BUSMASTER database and the fault-code lookup [derived/sevcon_fault_codes.csv](derived/sevcon_fault_codes.csv).
 - **[sources/](sources/)**: third-party material. Each folder has a `SOURCE.txt` with the origin and licence, and the licence files are included. Copies without a redistribution licence are not published; their folders contain only the `SOURCE.txt` with the link.
 
 ## Licence
 
-The original work in this repository is released under the [MIT License](LICENSE). That covers `README.md`, `INDEX.md` and everything under `derived/`.
+The original work in this repository is released under the [MIT License](LICENSE). That covers `README.md`, `INDEX.md` and everything under `derived/` and `procedures/`. `derived/sevcon_fault_codes.csv` is generated from the MIT-licensed OVMS fault table (Michael Balzer).
 
 Files under `sources/` are third-party copies and remain under their own upstream licences (MIT, LGPL-3.0, GPL-3.0 or CC BY 4.0). See the `SOURCE.txt` and licence file in each folder.
 

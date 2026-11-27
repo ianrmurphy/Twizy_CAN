@@ -1,0 +1,161 @@
+FaultId_hex,FaultId_dec,EMCY_bytes_3_4,Severity,Message,Description,Action
+0x4481,17537,81 44,Warning,Handbrake Fault,Handbrake is active when direction selected.,Release handbrake
+0x4541,17729,41 45,Warning,Fan Fault,No speed feedback from external heatsink fans,Check operation of heatsink fans
+0x4545,17733,45 45,Warning,Isolation Fault,Isolation fault detected between logic and power frame,Check isolation between low and high voltage circuits
+0x4546,17734,46 45,Warning,No Motor Speed Signal,No speed feedback from motor,Check encoder wiring and speed measurement signal
+0x4581,17793,81 45,Warning,Throttle Fault (Warn),Warning level throttle fault. Used for Renault Twizy,Check throttle wiring and installation.
+0x4582,17794,82 45,Warning,Safety Case 1,Throttle appears to be stuck. This fault will clear if throttle starts to work again.,Check throttle wiring and installation.
+0x4583,17795,83 45,Warning,Safety Case 2,Throttle appears to be stuck. This fault will latch and can only be cleared by repairing the throttle and recycling power.,Check throttle wiring and installation.
+0x4584,17796,84 45,Warning,Analogue Output Over Current (warn),Contactor driver over current,Ensure contactor doesn't exceed maximum current and check contactor wiring
+0x4585,17797,85 45,Warning,Analogue Output Off with Failsafe (warn),Contactor driver not working,Internal hardware fault
+0x4586,17798,86 45,Warning,Analogue Output Over Temperature (warn),Contactor driver over temperature,Ensure contactor doesn't exceed maximum current and check contactor wiring
+0x4587,17799,87 45,Warning,Analogue Output Under Current (warn),Contactor driver unable to achieve current target in current mode,Ensure contactor driver current target is within range
+0x4588,17800,88 45,Warning,Analogue Output Short Circuit (warn),Contactor driver MOSFET short circuit detected,Internal hardware fault
+0x45C1,17857,C1 45,Warning,BDI Warning,"BDI remaining charge (0x2790,1) is less than BDI Warning level (0x2C30,5)",Charge battery
+0x45C2,17858,C2 45,Warning,BDI Cutout,"BDI remaining charge (0x2790,1) is less than BDI Cutout level (0x2C30,4)",Charge battery
+0x45C3,17859,C3 45,Warning,Low Battery Cut,"Battery voltage (0x5100,1) is less than Under Voltage limit (0x2C02,2) for longer than the protection delay (0x2C03,0)",Charge battery
+0x45C4,17860,C4 45,Warning,High Battery Cut,"Battery voltage (0x5100,1) is greater than Over Voltage limit (0x2C01,2) for longer than the protection delay (0x2C03,0)",Charge battery
+0x45C5,17861,C5 45,Warning,High Capacitor Cut,"Capacitor voltage (0x5100,3) is greater than Over Voltage limit (0x2C01,2) for longer than the protection delay (0x2C03,0)",Charge battery
+0x45C6,17862,C6 45,Warning,Vbat below rated min,"Battery voltage (0x5100,1) is less than rated minimum voltage for controller for longer than 1s. NOTE: This fault is sometimes seen at power down.",Charge battery
+0x45C7,17863,C7 45,Warning,Vbat above rated max,"Battery voltage (0x5100,1) is greater than rated maximum voltage for controller for longer than 1s.",Charge battery
+0x45C8,17864,C8 45,Warning,Vcap above rated max,"Capacitor voltage (0x5100,3) is greater than rated maximum voltage for controller for longer than 1s.",Charge battery
+0x45C9,17865,C9 45,Warning,Motor in low voltage cutback,Motor control has entered low voltage cutback region.,Charge battery
+0x45CA,17866,CA 45,Warning,Motor in high voltage cutback,Motor control has entered high voltage cutback region.,Charge battery
+0x4601,17921,01 46,Warning,Device too cold,"Low heatsink temperature (0x5100,4) has reduced power to motor",Allow controller to warm up to normal operating temperature.
+0x4602,17922,02 46,Warning,Device too hot,"High heatsink temperature (0x5100,4) has reduced power to motor",Allow controller to cool down to normal operating temperature.
+0x4603,17923,03 46,Warning,Motor in thermal cutback,"High measured (0x4600,3) or estimated (0x4602,8) motor temperature has reduced power to motor",Allow motor to cool down to normal operating temperature.
+0x4604,17924,04 46,Warning,Motor too cold,Low Measured temperature has reached -30deg,Check motor thermistor connection or allow motor to warm up.
+0x4681,18049,81 46,Warning,Unit in preoperational,Controller is in pre-operational state,"If configured and ready for use, change state to operational."
+0x4682,18050,82 46,Warning,IO can't init,Controller has not received all configured RPDOs at power up,Check PDOs on all CANbus nodes are configured correctly and match up.
+0x4683,18051,83 46,Warning,RPDO Timeout (warning),One or more configured RPDOs not received with 3s at start up or 500ms during normal operation.,Check status of all nodes on CANbus. Check PDOs on all CANbus nodes are configured correctly and match up.
+0x46C1,18113,C1 46,Warning,Encoder Alignment Warning,Encoder is not aligned properly.,Ensure encoder offset is correctly set or re-align encoder
+0x4701,18177,01 47,Warning,CAN warning,Vehicle is operating in reduced power mode as some CAN messages are not being received (Renault only),Check status of nodes on CANbus expected to be transmitting data
+0x4781,18305,81 47,Warning,CANopen anon EMCY level 1,"EMCY message received from non-Sevcon node and anonymous EMCY level (0x2830,0) is set to 1.",Check status of non-Sevcon nodes on CANbus
+0x47C1,18369,C1 47,Warning,Vehicle Service Required,"Vehicle service next due time (0x2850,5) has expired. If supported Service driveability profile (0x2925) will activate.",Service vehicle and reset service hours counter
+0x4881,18561,81 48,Drive inhibit,Seat Fault,Valid direction selected with operator not seated or operator is not seated for a user configurable time in drive.,Must be seated with switches inactive
+0x4882,18562,82 48,Drive inhibit,Two Direction Fault,Both the forward and reverse switches have been active simultaneously for greater than 200 ms.,Check vehicle wiring and reset switches
+0x4883,18563,83 48,Drive inhibit,SRO Fault,"FS1 active for user configurable delay (0x2914,2) without a direction selected.",Deselect FS1
+0x4884,18564,84 48,Drive inhibit,Sequence Fault,Any drive switch active at power up.,Deselect all drive switches
+0x4885,18565,85 48,Drive inhibit,FS1 Recycle Fault,"FS1 active after a direction change and FS1 recycle function enabled (0x2914,1 bit 1)",Deselect FS1
+0x4886,18566,86 48,Drive inhibit,Inch Fault,"Inch switch active along with any drive switch active (excluding inch switches), seat switch indicating operator present or handbrake switch active.",
+0x4887,18567,87 48,Drive inhibit,Overload Fault,Vehicle overloaded,Remove overload condition
+0x4888,18568,88 48,Drive inhibit,Raised and Tilted Fault,Scissor lift platform raised and tilted,Lower platform
+0x4889,18569,89 48,Drive inhibit,Pothole Fault,Scissor lift pothole protection active,Move vehicle out of pot hole.
+0x488A,18570,8A 48,Drive inhibit,Traction Inhibit Fault,Traction function inhibited using traction inhibit switch (0x2137),Deselect traction inhibit.
+0x488B,18571,8B 48,Drive inhibit,Illegal Mode Change Fault,Vehicle changed from traction mode to pump mode (or vice versa) when direction selected,Deselect all drive switches
+0x488C,18572,8C 48,Drive inhibit,Tilt Sensor Fault,"Aichi error code (0x3802,0) set to 0x02",Check tilt sensor
+0x488D,18573,8D 48,Drive inhibit,Belly fault,Belly function has activated.,Deselect belly switch
+0x488E,18574,8E 48,Drive inhibit,Mom dir fault,Fault with momentary direction selection switch,Release momentary direction switch
+0x4941,18753,41 49,Drive inhibit,Low Oil,Not used,
+0x4942,18754,42 49,Drive inhibit,PST Fault,An issue has occurred with the PST unit,Check PST unit
+0x4981,18817,81 49,Drive inhibit,Throttle Fault,"Throttle value (0x2620,0) is greater than 20% at power up.",Release throttle
+0x49C1,18881,C1 49,Drive inhibit,Slope Current Cutback Fault,Motor model current limit has cutback back below level allowed by cutback table (0x3805) on slope,Check for temperature or voltage cutback condition and take appropriate action
+0x49C2,18882,C2 49,Drive inhibit,Entering Cutback,Controller has entered thermal or voltage cutback region,Check for temperature or voltage cutback condition and take appropriate action
+0x4A01,18945,01 4A,Drive inhibit,Cutback,Thermal or voltage cutback factors have reduced belowed user defined levels.,Check for temperature or voltage cutback condition and take appropriate action
+0x4A81,19073,81 4A,Drive inhibit,RPDO Timeout (drive inhibit),One or more configured RPDOs not received with 3s at start up or 500ms during normal operation.,Check status of all nodes on CANbus. Check PDOs on all CANbus nodes are configured correctly and match up.
+0x4B01,19201,01 4B,Drive inhibit,CAN off bus (drive inhibit),"CANbus off fault condition detected on multinode system. NOTE: This fault was added for Aichi, to replace Very Severe CAN off fault",Check CANbus wiring
+0x4B02,19202,02 4B,Drive inhibit,Ren Data,Data missing from CAN (Renault only),"Check connection to CANbus, ensure all devices on bus are communicating."
+0x4B81,19329,81 4B,Drive inhibit,CANopen anon EMCY level 2,"EMCY message received from non-Sevcon node and anonymous EMCY level (0x2830,0) is set to 2.",Check status of non-Sevcon nodes on CANbus
+0x4C41,19521,41 4C,Severe,Too many slaves,"Number of slaves (0x2810,0) set higher than maximum allowed number of slaves","Check 0x2810,0 setting"
+0x4D41,19777,41 4D,Severe,Motor Isolation Fault,Motor isolation contactor is open circuit,Check isolation contactor and wiring
+0x4D42,19778,42 4D,Severe,Motor Open Circuit Fault,Motor terminal is open circuit or disconnected from controller,Check motor wiring. Check controller condition
+0x4DC3,19907,C3 4D,Severe,Power Supply Critical,Battery voltage has dropped below critical level,Check controller voltage supply
+0x4E81,20097,81 4E,Severe,RPDO Timeout (severe),One or more configured RPDOs not received with 3s at start up or 500ms during normal operation.,Check status of all nodes on CANbus. Check PDOs on all CANbus nodes are configured correctly and match up.
+0x4F01,20225,01 4F,Severe,Unexpected slave state,CANopen slave has changed to unexpected state,Check status of all nodes on CANbus.
+0x4F02,20226,02 4F,Severe,EMCY send failed,Unable to transmit EMCY message,Internal software fault
+0x4F41,20289,41 4F,Severe,Internal Fault,Internal software fault,Internal software fault
+0x4F42,20290,42 4F,Severe,Out of memory,Out of memory,Internal software fault
+0x4F43,20291,43 4F,Severe,General DSP error,Unknown error raised by motor model code,Internal software fault
+0x4F44,20292,44 4F,Severe,Timer Failed,Unable to allocate timer,Internal software fault
+0x4F45,20293,45 4F,Severe,Queue Error,Unable to post message to queue,Internal software fault
+0x4F46,20294,46 4F,Severe,Scheduler Error,Unable to create task in scheduler,Internal software fault
+0x4F47,20295,47 4F,Severe,DSP Heartbeat Error,Communication lost between host and DSP processors,Internal hardware fault
+0x4F48,20296,48 4F,Severe,I/O SS Error,Internal software fault,Internal software fault
+0x4F49,20297,49 4F,Severe,GIO SS Error,Internal software fault,Internal software fault
+0x4F4A,20298,4A 4F,Severe,LCM SS Error,Internal software fault,Internal software fault
+0x4F4B,20299,4B 4F,Severe,LCP SS Error,Internal software fault,Internal software fault
+0x4F4C,20300,4C 4F,Severe,OBD SS Error,Internal software fault,Internal software fault
+0x4F4D,20301,4D 4F,Severe,VA SS Error,Internal software fault,Internal software fault
+0x4F4E,20302,4E 4F,Severe,DMC SS Error,Internal software fault,Internal software fault
+0x4F4F,20303,4F 4F,Severe,TracApp SS Error,Internal software fault,Internal software fault
+0x4F50,20304,50 4F,Severe,New Powerframe Detected,New power frame detected.,Recycle keyswitch
+0x4F51,20305,51 4F,Severe,DSP Not Detected,Communication lost between host and DSP processors,Internal hardware fault
+0x4F52,20306,52 4F,Severe,DSP Comms Error,Communication lost between host and DSP processors,Internal hardware fault
+0x4F53,20307,53 4F,Severe,App Manager SS Error,Internal software fault,Internal software fault
+0x4F54,20308,54 4F,Severe,Autozero range error,Current sensor auto-zero current out of range,Internal hardware fault
+0x4F55,20309,55 4F,Severe,DSP parameter error,Communication error between host and DSP processors,Internal software fault
+0x4F56,20310,56 4F,Severe,Motor in wrong direction,Motor rotation detected as wrong direction. No longer supported,Check motor wiring.
+0x4F57,20311,57 4F,Severe,Motor stalled,Motor rotation stalled. No longer supported,Check motor wiring.
+0x4F81,20353,81 4F,Severe,CANopen anon EMCY level 3,"EMCY message received from non-Sevcon node and anonymous EMCY level (0x2830,0) is set to 3.",Check status of non-Sevcon nodes on CANbus
+0x5041,20545,41 50,Very severe,Bad NVM Data,EEPROM or flash configuration data corrupted and data can not be recovered.,
+0x5042,20546,42 50,Very severe,VPDO Out of Range,VPDO mapped to non-existent or invalid object,Check all VPDO mappings (0x3000 to 0x3400)
+0x5043,20547,43 50,Very severe,Static Range Error,At least one configuration object is out of range,Set configuration object to valid value. Our of range object can be identified using 0x5621 or Engineering DVT CLI window.
+0x5044,20548,44 50,Very severe,Dynamic Range Error,At least one configuration object is out of dynamic range. This is where one objects range depends on another object.,Check all dynamic range objects. Engineering DVT CLI window indicates type of object which is out of range.
+0x5045,20549,45 50,Very severe,Auto-configuration Fault,Unable to automatically configure I/O and vehicle setup.,Check auto configuration objects (0x5810 and 0x5811)
+0x5081,20609,81 50,Very severe,Invalid Steer Switches,Steering switches are in an invalid state,Check steering switches and wiring
+0x5101,20737,01 51,Very severe,Line Contactor o/c,Line contactor did not close when coil is energized.,Check line contactor and wiring
+0x5102,20738,02 51,Very severe,Line Contactor welded,Line contactor closed when coil is denergized.,Check line contactor and wiring
+0x5141,20801,41 51,Very severe,Beltloader Fault,Unable to change between traction and pump motors on beltloader.,Check change over contactors and motor wiring.
+0x5142,20802,42 51,Very severe,Ren Signal,Fault signalled by Renault vehicle network,Check peripheral Renault devices
+0x5143,20803,43 51,Very severe,VERLOG,VERLOG signal failure,Check peripheral Renault devices
+0x5181,20865,81 51,Very severe,Digital Input Wire Off,Digital input wire-off,Check wiring
+0x5182,20866,82 51,Very severe,Analogue Input Wire Off,Analogue input outside of allowed range (0x46cX),Check wiring
+0x5183,20867,83 51,Very severe,Analogue Output Over Current,Contactor driver over current,Ensure contactor doesn't exceed maximum current and check contactor wiring
+0x5184,20868,84 51,Very severe,Analogue Output On with No Failsafe,Internal hardware failsafe circuitry not working,Internal hardware fault
+0x5185,20869,85 51,Very severe,Analogue Output Off with Failsafe,Contactor driver not working,Internal hardware fault
+0x5186,20870,86 51,Very severe,Analogue Output Over Temperature,Contactor driver over temperature,Ensure contactor doesn't exceed maximum current and check contactor wiring
+0x5187,20871,87 51,Very severe,Analogue Output Under Current,Contactor driver unable to achieve current target in current mode,Ensure contactor driver current target is within range
+0x5188,20872,88 51,Very severe,Analogue Output Short Circuit,Contactor driver MOSFET short circuit detected,Internal hardware fault
+0x51C1,20929,C1 51,Very severe,Power Supply Interrupt,Not used,
+0x51C2,20930,C2 51,Very severe,Capacitor Precharge Failure,"Capacitor voltage (0x5100,3) did not rise above 5V at power up",Check power wiring
+0x5201,20993,01 52,Very severe,Heatsink overtemp,"Controller heat sink has reached critical high temperature, and has shut down.",Allow controller to cool down to normal operating temperature.
+0x52C1,21185,C1 52,Very severe,DSP Encoder Fault,Encoder input wire-off is detected.,Check encoder wiring
+0x52C2,21186,C2 52,Very severe,DSP Overcurrent Fault,Motor current exceeded controller rated maximum,Check motor configuration and wiring
+0x52C3,21187,C3 52,Very severe,DSP Control Fault,Motor controller unable to maintain control of motor,Check motor configuration. Ensure motor speed is not too high.
+0x52C4,21188,C4 52,Very severe,Motor Overspeed Fault,Motor control tripped due to motor overspeed,Check motor configuration. Ensure motor speed is not too high.
+0x52C5,21189,C5 52,Very severe,Encoder Alignment Severe,Encoder is not aligned properly.,Ensure encoder offset is correctly set or re-align encoder
+0x5301,21249,01 53,Very severe,CANBUS Fault,CANbus fault condition detected on multinode system.,Check CANbus wiring
+0x5302,21250,02 53,Very severe,Bootup not received,CANopen slave has not transmitted boot up message at power up,Check status of all nodes on CANbus.
+0x5303,21251,03 53,Very severe,LPRX queue overrun,CANbus fault condition detected on multinode system.,Check CANbus wiring
+0x5304,21252,04 53,Very severe,LPTX queue overrun,CANbus fault condition detected on multinode system.,Check CANbus wiring
+0x5305,21253,05 53,Very severe,HPRX queue overrun,CANbus fault condition detected on multinode system.,Check CANbus wiring
+0x5306,21254,06 53,Very severe,HPTX queue overrun,CANbus fault condition detected on multinode system.,Check CANbus wiring
+0x5307,21255,07 53,Very severe,CAN overrun,CANbus fault condition detected on multinode system.,Check CANbus wiring
+0x5308,21256,08 53,Very severe,CAN off bus,CANbus fault condition detected on multinode system.,Check CANbus wiring
+0x5309,21257,09 53,Very severe,Nodeguarding Failed,Not used,
+0x530A,21258,0A 53,Very severe,Short PDO received,Received RPDO doesn't contains enough bytes,Check PDOs on all CANbus nodes are configured correctly and match up.
+0x530B,21259,0B 53,Very severe,CANopen Heartbeat Failed,Heartbeat not received within configured time out (0x1016),Check status of all nodes on CANbus.
+0x530C,21260,0C 53,Very severe,CANopen slave in wrong state,CANopen slave has changed to unexpected state,Check status of all nodes on CANbus.
+0x530D,21261,0D 53,Very severe,CAN ESTAT set,Internal CANbus fault,Internal software fault
+0x530E,21262,0E 53,Very severe,SDO HDL Error,Internal CANbus fault,Internal software fault
+0x530F,21263,0F 53,Very severe,SDO Timeout Error,Internal CANbus fault,Internal software fault
+0x5310,21264,10 53,Very severe,SDO Abort Error,Internal CANbus fault,Internal software fault
+0x5311,21265,11 53,Very severe,SDO State Error,Internal CANbus fault,Internal software fault
+0x5312,21266,12 53,Very severe,SDO Toggle Error,Internal CANbus fault,Internal software fault
+0x5313,21267,13 53,Very severe,SDO Rec Error,Internal CANbus fault,Internal software fault
+0x5314,21268,14 53,Very severe,SDO Len Error,Internal CANbus fault,Internal software fault
+0x5315,21269,15 53,Very severe,SDO Send Error,Internal CANbus fault,Internal software fault
+0x5316,21270,16 53,Very severe,SDO unknown event,Internal CANbus fault,Internal software fault
+0x5317,21271,17 53,Very severe,SDO Bad SRC,Internal CANbus fault,Internal software fault
+0x5318,21272,18 53,Very severe,SDO bad error number,Internal CANbus fault,Internal software fault
+0x5319,21273,19 53,Very severe,Motor slave in wrong state,Motor slave in wrong state,Check status of all nodes on CANbus controlling motor slaves. Check local motor slaves on master. Ensure configuration is correct.
+0x531A,21274,1A 53,Very severe,Ren Protocol,CAN device on Renault Twizy not responding,"Check connection to CANbus, ensure all devices on bus are communicating."
+0x5341,21313,41 53,Very severe,Invalid DSP Protocol,DSP reports invalid protocol version on dual processor platform,Internal software fault
+0x5342,21314,42 53,Very severe,OSC Watchdog Fault,Internal hardware fault,Internal hardware fault
+0x5343,21315,43 53,Very severe,Fault List Overflow,Attempting to set too many faults.,Internal software fault
+0x5344,21316,44 53,Very severe,DSP SPI Comms Fault,Communication error between host and DSP processors,Internal hardware fault
+0x5381,21377,81 53,Very severe,CANopen anon EMCY level 4,"EMCY message received from non-Sevcon node and anonymous EMCY level (0x2830,0) is set to 4.",Check status of non-Sevcon nodes on CANbus
+0x5441,21569,41 54,Return to base,Incompatible hardware version,Detected controller hardware version incompatible with software,Check correct software is programmed into controller. Reprogram if necessary
+0x5442,21570,42 54,Return to base,Calibration Fault,Calibration settings in controller are out of range,Controller requires recalibration in production
+0x54C1,21697,C1 54,Return to base,DP Overvoltage,Voltage on B+ terminal exceeds rated maximum for controller,Check battery condition and wiring
+0x54C2,21698,C2 54,Return to base,DSP Powerframe Fault,Motor current exceeded controller rated maximum,Check motor configuration and wiring
+0x54C3,21699,C3 54,Return to base,MOSFET s/c M1>B+,MOSFET s/c detection on M1 top devices,Check motor wiring. Check controller condition
+0x54C4,21700,C4 54,Return to base,MOSFET s/c M1>B-,MOSFET s/c detection on M1 bottom devices,Check motor wiring. Check controller condition
+0x54C5,21701,C5 54,Return to base,MOSFET s/c M2>B+,MOSFET s/c detection on M2 top devices,Check motor wiring. Check controller condition
+0x54C6,21702,C6 54,Return to base,MOSFET s/c M2>B-,MOSFET s/c detection on M2 bottom devices,Check motor wiring. Check controller condition
+0x54C7,21703,C7 54,Return to base,MOSFET s/c M3>B+,MOSFET s/c detection on M3 top devices,Check motor wiring. Check controller condition
+0x54C8,21704,C8 54,Return to base,MOSFET s/c M3>B-,MOSFET s/c detection on M3 bottom devices,Check motor wiring. Check controller condition
+0x54C9,21705,C9 54,Return to base,MOSFET s/c checks incomplete,Unable to complete MOSFET s/c tests at power up,Internal software fault
+0x54CA,21706,CA 54,Return to base,Pump Mosfet S/C,MOSFET s/c detection Pump Mosfet Devices,Check motor wiring. Check controller condition
+0x5741,22337,41 57,Return to base,Invalid Powerframe Rating,Unable to identify hardware,Internal hardware fault
+0x5781,22401,81 57,Return to base,CANopen anon EMCY level 5,"EMCY message received from non-Sevcon node and anonymous EMCY level (0x2830,0) is set to 5.",Check status of non-Sevcon nodes on CANbus
